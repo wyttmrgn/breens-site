@@ -1,4 +1,15 @@
 (function () {
+  // Photos that fail to load get one quiet retry 1.5s later (a host can drop a file for a moment,
+  // e.g. while a new version is being published). Catches failures before and after this script runs.
+  var retryImg = function (img) {
+    var src = img.getAttribute('src');
+    if (!src || img.dataset.retried) return;
+    img.dataset.retried = '1';
+    setTimeout(function () { img.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'retry=' + Date.now(); }, 1500);
+  };
+  document.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') retryImg(e.target); }, true);
+  Array.prototype.forEach.call(document.images, function (img) { if (img.complete && !img.naturalWidth) retryImg(img); });
+
   var header = document.querySelector('.blg-header');
   var burger = document.querySelector('.blg-burger');
   var nav = document.getElementById('site-nav');
