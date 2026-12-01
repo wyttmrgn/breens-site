@@ -205,7 +205,7 @@ steps = '\n'.join(f'''          <li class="approach-step">
           </li>''' for i, (t, p) in enumerate(STEPS, 1))
 build('approach.html', 'Our approach',
       'How a job with Breen’s Landscaping & Gardening goes: reach out, get an estimate, the work, and upkeep.',
-      page_hero('Our approach', None, 'lighting.jpg', 'Home at dusk with roofline and path lighting')
+      page_hero('Our approach', None, 'crew-trim.jpg', 'A Breen’s crew member string-trimming the grass along a fence line')
       + f'''    <section class="page-section">
       <div class="wrap approach-layout">
         <ol class="approach-list">

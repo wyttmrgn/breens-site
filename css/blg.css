@@ -317,6 +317,8 @@
 .prose p { font: 400 18px/1.5 var(--font-sans); color: var(--muted); margin: 0 0 var(--space-3); max-width: 60ch; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: var(--evergreen); font-weight: 600; }
+/* inline links (the phone number) get a 41px tap height; vertical padding on inline text doesn't move the lines */
+.prose a { padding: 10px 0; }
 
 /* ---------- Service rows (photo beside the name and what gets done, alternating sides) ---------- */
 .svc-rows { display: grid; gap: 96px; }
