@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/blg.css?v=20">
-  <link rel="stylesheet" href="css/site.css?v=20">
+  <link rel="stylesheet" href="css/blg.css?v=22">
+  <link rel="stylesheet" href="css/site.css?v=22">
 </head>
 <body class="blg-root">
   <a class="skip blg-btn blg-btn--primary" href="#main">Skip to content</a>
@@ -114,6 +114,28 @@
       <img alt="">
       <p class="fw-cap"></p>
     </dialog>
+
+    <!-- Before & after: the section pins while you scroll, and the scroll wipes the
+         before photo away to reveal the finished job, like a mower pass.
+         PLACEHOLDER PHOTOS: swap both for a real before/after shot from the same spot. -->
+    <section class="reveal" id="before-after" aria-labelledby="reveal-title">
+      <div class="reveal__stage">
+        <div class="wrap reveal__inner">
+          <div class="reveal__head">
+            <h2 class="reveal__title" id="reveal-title">Before and after</h2>
+            <p class="reveal__text">Keep scrolling to see the finished job.</p>
+            <p class="reveal__note">Placeholder photos for now: a before and after of the same yard goes here.</p>
+          </div>
+          <div class="reveal__frame" style="--pos: 50%">
+            <img class="reveal__img" src="assets/mulch-house.jpg" alt="Before: a front bed along the walk" loading="lazy">
+            <img class="reveal__img reveal__after" src="assets/front-mulch.jpg" alt="After: the bed edged, planted and freshly mulched" loading="lazy">
+            <span class="reveal__label reveal__label--after" aria-hidden="true">After</span>
+            <span class="reveal__label reveal__label--before" aria-hidden="true">Before</span>
+            <span class="reveal__line" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- About -->
     <section class="about" id="about">
@@ -223,6 +245,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20"></script>
+  <script src="js/main.js?v=22"></script>
 </body>
 </html>

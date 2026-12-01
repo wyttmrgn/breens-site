@@ -424,6 +424,30 @@
 .empty-state__text { font: 400 18px/1.5 var(--font-sans); color: var(--muted); margin: 0 0 var(--space-4); }
 @media (max-width: 760px) { .ba-grid { grid-template-columns: 1fr; } }
 
+/* ---------- Reveal: a before & after that scrolling wipes across (homepage) ----------
+   The section is taller than the screen; its stage stays pinned while you scroll through it,
+   and main.js turns that scroll into --pos (0% = all before, 100% = all after). */
+.reveal { position: relative; height: 260vh; background: var(--white); }
+.reveal__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.reveal__inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(40px, 6vw, 96px); }
+.reveal__title { font: 600 clamp(44px, 6vw, 80px)/1.1 var(--font-sans); letter-spacing: -.03em; margin: 0 0 var(--space-3); color: var(--evergreen); text-wrap: balance; }
+.reveal__text { font: 400 20px/1.5 var(--font-sans); color: var(--muted); margin: 0; max-width: 32ch; }
+.reveal__note { font: 400 14px/1.5 var(--font-sans); color: var(--muted); margin: var(--space-4) 0 0; max-width: 40ch; }
+.reveal__frame { --pos: 50%; position: relative; height: min(calc(100vh - 176px), 760px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-md); background: var(--paper); }
+.reveal__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.reveal__after { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.reveal__label { position: absolute; top: var(--space-3); padding: 6px 12px; border-radius: var(--radius-pill); background: rgba(14,42,31,.75); color: var(--white); font: 600 14px/1.4 var(--font-sans); pointer-events: none; transition: opacity .15s ease; }
+.reveal__label--after { left: var(--space-3); }
+.reveal__label--before { right: var(--space-3); }
+.reveal__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--white); box-shadow: 0 0 0 1px rgba(14,42,31,.12), 0 0 16px rgba(14,42,31,.25); pointer-events: none; }
+@media (max-width: 860px) {
+  .reveal { height: 240vh; }
+  .reveal__inner { grid-template-columns: 1fr; gap: var(--space-4); align-content: center; }
+  .reveal__frame { height: auto; width: 100%; max-height: calc(100vh - 260px); aspect-ratio: 4 / 5; justify-self: center; }
+  .reveal__text { font-size: 18px; }
+  .reveal__note { margin-top: var(--space-2); }
+}
+
 /* Hover, only for pointers that can hover */
 @media (hover: hover) {
   .blg-btn--primary:hover { background: var(--evergreen); color: var(--lime); }

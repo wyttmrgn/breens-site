@@ -60,6 +60,26 @@
     set();
   });
 
+  // Homepage before & after: scrolling through the pinned section wipes "before" into "after".
+  // The first and last 12% of the scroll hold still, so each photo is seen whole before and after the pass.
+  var reveal = document.querySelector('.reveal');
+  if (reveal) {
+    var rFrame = reveal.querySelector('.reveal__frame');
+    var lAfter = reveal.querySelector('.reveal__label--after'), lBefore = reveal.querySelector('.reveal__label--before');
+    var paint = function () {
+      var r = reveal.getBoundingClientRect(), travel = r.height - window.innerHeight;
+      var p = travel > 0 ? Math.min(1, Math.max(0, -r.top / travel)) : 1;
+      var pos = Math.min(1, Math.max(0, (p - 0.12) / 0.76));
+      rFrame.style.setProperty('--pos', (pos * 100).toFixed(2) + '%');
+      lAfter.style.opacity = pos > 0.12 ? 1 : 0;
+      lBefore.style.opacity = pos < 0.88 ? 1 : 0;
+    };
+    // scroll events already arrive once per frame, and paint() only reads one rect and sets one variable
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  }
+
   // Active link for the section in view
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.blg-btn)'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
