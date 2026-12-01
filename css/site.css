@@ -1,0 +1,20 @@
+/* Page layout for the Breen's site. Components live in blg.css. */
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; }
+img, video { max-width: 100%; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--space-5); }
+.section { padding: var(--space-7) 0; }
+.section--paper { background: var(--paper); }
+.section--dark { background: var(--evergreen); color: var(--white); }
+.h1 { font: 600 clamp(40px, 5vw, 64px)/1 var(--font-sans); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 var(--space-4); }
+  .section { padding: 72px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+

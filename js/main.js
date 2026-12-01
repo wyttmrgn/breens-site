@@ -1,0 +1,306 @@
+(function () {
+  var header = document.querySelector('.blg-header');
+  var burger = document.querySelector('.blg-burger');
+  var nav = document.getElementById('site-nav');
+  var lastY = window.scrollY;
+  var ticking = false;
+
+  // Sticky header: hide on scroll down, reveal on scroll up
+  function onScroll() {
+    var y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 8);
+    if (!header.classList.contains('is-open')) {
+      if (y > lastY + 6 && y > 120) header.classList.add('is-hidden');
+      else if (y < lastY - 6 || y <= 120) header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  function setOpen(open) {
+    header.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  burger.addEventListener('click', function () { setOpen(!header.classList.contains('is-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+  // Header dropdowns: hover opens them on desktop; the chevron button opens them for touch and keyboard.
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+  function closeGroups(except) {
+    groups.forEach(function (g) {
+      if (g === except) return;
+      g.classList.remove('is-open');
+      g.querySelector('.nav-group__toggle').setAttribute('aria-expanded', 'false');
+    });
+  }
+  groups.forEach(function (g) {
+    var t = g.querySelector('.nav-group__toggle');
+    t.addEventListener('click', function () {
+      var open = !g.classList.contains('is-open');
+      closeGroups(g);
+      g.classList.toggle('is-open', open);
+      t.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-group')) closeGroups(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(); });
+
+  // Before & after sliders: the range input sets how much of the "after" photo shows.
+  document.querySelectorAll('.ba__range').forEach(function (r) {
+    var frame = r.closest('.ba__frame');
+    var set = function () { frame.style.setProperty('--pos', r.value + '%'); };
+    r.addEventListener('input', set);
+    set();
+  });
+
+  // Active link for the section in view
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.blg-btn)'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  // Respect reduced motion: pause the hero video on the poster
+  var video = document.querySelector('.blg-hero__media');
+  // upright phones play the 9:16 cut (picked by <source media>), so show its first frame as the poster too
+  if (video && window.matchMedia('(orientation: portrait) and (max-width: 767px)').matches) { video.poster = 'assets/hero-mobile-poster.jpg'; }
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+
+  // Featured work carousel: endless loop.
+  // The projects are rendered three times (copy | originals | copy). Whenever the
+  // carousel comes to rest on a copy, it jumps to the identical original slide
+  // without animation, so scrolling never reaches an end.
+  var track = document.querySelector('.fw-track');
+  if (track) {
+    var originals = Array.prototype.slice.call(track.querySelectorAll('.fw-slide'));
+    var n = originals.length;
+    function makeCopy(slide) {
+      var c = slide.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+      return c;
+    }
+    var before = document.createDocumentFragment();
+    originals.forEach(function (s) { before.appendChild(makeCopy(s)); });
+    track.insertBefore(before, track.firstChild);
+    originals.forEach(function (s) { track.appendChild(makeCopy(s)); });
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.fw-slide'));
+    var current = n;
+    var target = null; // slide an arrow click is heading to, so quick clicks add up
+    var clickedAt = 0;
+
+    function centerOf(el) { return el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2; }
+    function setWidth() { return slides[n].offsetLeft - slides[0].offsetLeft; }
+    function jumpTo(left) {
+      track.classList.add('is-jumping');
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = left;
+      track.style.scrollBehavior = '';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove('is-jumping'); }); });
+    }
+    function markCurrent() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) { var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      current = best;
+      slides.forEach(function (s, i) { s.classList.toggle('is-current', i % n === best % n); });
+    }
+    function recenter() {
+      // An arrow glide that a newer click interrupted is still under way: wait for it to land.
+      if (target !== null && Date.now() - clickedAt < 1200 && Math.abs(track.scrollLeft - centerOf(slides[target])) > 2) return;
+      target = null;
+      markCurrent();
+      if (current < n) { jumpTo(track.scrollLeft + setWidth()); current += n; }
+      else if (current >= 2 * n) { jumpTo(track.scrollLeft - setWidth()); current -= n; }
+    }
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      target = i;
+      clickedAt = Date.now();
+      track.scrollTo({ left: centerOf(slides[i]), behavior: 'smooth' });
+    }
+
+    var raf, settle;
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(markCurrent);
+      clearTimeout(settle); settle = setTimeout(recenter, 140);
+    }, { passive: true });
+    if ('onscrollend' in window) track.addEventListener('scrollend', function () { clearTimeout(settle); recenter(); });
+
+    document.querySelectorAll('.fw-arrow').forEach(function (b) {
+      b.addEventListener('click', function () { goTo((target === null ? current : target) + Number(b.dataset.dir)); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo((target === null ? current : target) + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo((target === null ? current : target) - 1); }
+    });
+
+    // Start on the first original project, with copies peeking in on both sides
+    jumpTo(centerOf(slides[n]));
+    markCurrent();
+    window.addEventListener('resize', function () { jumpTo(centerOf(slides[n + current % n])); markCurrent(); });
+
+  }
+
+  // Photo popup: any element with data-full opens it (the homepage carousel, the Projects grid).
+  var box = document.querySelector('.fw-lightbox');
+  if (box) {
+    var boxImg = box.querySelector('img'), boxCap = box.querySelector('.fw-cap');
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-full]');
+      if (!btn) return;
+      var item = btn.closest('.fw-slide, .proj-card');
+      var title = item && item.querySelector('.fw-title, .proj-title');
+      var meta = item && item.querySelector('.fw-meta, .proj-meta');
+      boxImg.src = btn.dataset.full;
+      boxImg.alt = (item && item.querySelector('img') || {}).alt || '';
+      boxCap.textContent = title ? title.textContent + (meta ? ' — ' + meta.textContent : '') : '';
+      box.classList.remove('is-closing');
+      box.showModal();
+    });
+    // Close with a short exit (160ms) instead of vanishing; Esc goes through the same path.
+    var closeBox = function () {
+      if (!box.open || box.classList.contains('is-closing')) return;
+      box.classList.add('is-closing');
+      setTimeout(function () { box.classList.remove('is-closing'); box.close(); }, 160);
+    };
+    box.querySelector('.fw-close').addEventListener('click', closeBox);
+    box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+    box.addEventListener('cancel', function (e) { e.preventDefault(); closeBox(); });
+  }
+
+  // Estimate pop-up: every button marked data-open-estimate opens it; closes with a short exit like the photo popup.
+  var estimate = document.getElementById('estimate');
+  if (estimate) {
+    var openEstimate = function (e) {
+      if (e) e.preventDefault();
+      // A button that names a service ("Get an estimate for mulch") fills that service in for them.
+      var svc = e && e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.service : '';
+      var select = document.getElementById('f-service');
+      if (svc && select) { select.value = svc; select.dispatchEvent(new Event('change', { bubbles: true })); }
+      estimate.classList.remove('is-closing');
+      if (!estimate.open) estimate.showModal();
+      var formEl = document.getElementById('estimate-form');
+      if (!formEl.hidden) formEl.elements.name.focus(); else document.getElementById('estimate-sent').focus();
+    };
+    var closeEstimate = function () {
+      if (!estimate.open || estimate.classList.contains('is-closing')) return;
+      estimate.classList.add('is-closing');
+      setTimeout(function () { estimate.classList.remove('is-closing'); estimate.close(); }, 160);
+    };
+    document.querySelectorAll('[data-open-estimate]').forEach(function (b) { b.addEventListener('click', openEstimate); });
+    estimate.querySelector('.estimate__close').addEventListener('click', closeEstimate);
+    estimate.addEventListener('click', function (e) { if (e.target === estimate) closeEstimate(); });
+    estimate.addEventListener('cancel', function (e) { e.preventDefault(); closeEstimate(); });
+    if (location.hash === '#estimate') openEstimate();
+  }
+
+  // Estimate form: opens the visitor's email app with the request filled in, addressed to Breen's.
+  // Swap for a form service (Formspree, Netlify Forms, etc.) to receive requests without email.
+  var form = document.getElementById('estimate-form');
+  var sent = document.getElementById('estimate-sent');
+  var checks = [
+    { input: form.elements.name, error: document.getElementById('e-name'), test: function (v) {
+      return v.trim() ? '' : 'Add your name';
+    } },
+    { input: form.elements.phone, error: document.getElementById('e-phone'), test: function (v) {
+      var digits = v.replace(/\D/g, '').length;
+      if (!digits) return 'Add a phone number';
+      return digits < 10 ? 'Include the area code' : '';
+    } }
+  ];
+  function showError(c, msg) {
+    c.error.textContent = msg;
+    if (msg) c.input.setAttribute('aria-invalid', 'true'); else c.input.removeAttribute('aria-invalid');
+  }
+  // Once a field has been flagged, its message clears as soon as the entry is fixed.
+  // Keep a draft as people type, so a reload or a return visit opens where they stopped.
+  var DRAFT_KEY = 'blg-estimate-draft';
+  var draftFields = ['name', 'phone', 'address', 'service', 'message'];
+  var serviceSelect = form.elements.service;
+  function markService() { serviceSelect.classList.toggle('is-empty', !serviceSelect.value); }
+  function saveDraft() {
+    var draft = {};
+    draftFields.forEach(function (n) { draft[n] = form.elements[n].value; });
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (err) {}
+  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (err) {} }
+  try {
+    var saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (saved) draftFields.forEach(function (n) { if (saved[n]) form.elements[n].value = saved[n]; });
+  } catch (err) {}
+  markService();
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', function () { markService(); saveDraft(); });
+
+  checks.forEach(function (c) {
+    c.input.addEventListener('input', function () {
+      if (c.input.getAttribute('aria-invalid') === 'true' && !c.test(c.input.value)) showError(c, '');
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    checks.forEach(function (c) {
+      var msg = c.test(c.input.value);
+      showError(c, msg);
+      if (msg && !firstBad) firstBad = c.input;
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var d = new FormData(form);
+    var service = d.get('service') || 'Not sure yet';
+    var subject = 'Estimate request: ' + service + ' (' + d.get('name').trim() + ')';
+    var body = [
+      'Name: ' + d.get('name').trim(),
+      'Phone: ' + d.get('phone').trim(),
+      'Property address: ' + (d.get('address') || '').trim(),
+      'Service: ' + service,
+      '',
+      (d.get('message') || '').trim()
+    ].join('\n');
+
+    // The panel they filled in becomes the confirmation, at the same height so nothing below jumps.
+    var summary = sent.querySelector('.sent__summary');
+    summary.textContent = '';
+    [['Name', d.get('name').trim()], ['Phone', d.get('phone').trim()], ['Address', (d.get('address') || '').trim()], ['Service', d.get('service')]]
+      .forEach(function (row) {
+        if (!row[1]) return;
+        var dt = document.createElement('dt'); dt.textContent = row[0];
+        var dd = document.createElement('dd'); dd.textContent = row[1];
+        summary.appendChild(dt); summary.appendChild(dd);
+      });
+    sent.style.minHeight = form.offsetHeight + 'px';
+    form.hidden = true;
+    sent.hidden = false;
+    sent.classList.remove('is-in'); void sent.offsetWidth; sent.classList.add('is-in');
+    sent.focus({ preventScroll: true });
+    clearDraft();
+
+    window.location.href = 'mailto:breenslg@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+
+  // Back to the form with everything they typed still there.
+  document.getElementById('estimate-edit').addEventListener('click', function () {
+    sent.hidden = true;
+    sent.classList.remove('is-in');
+    form.hidden = false;
+    form.elements.name.focus();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();

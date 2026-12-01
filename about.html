@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Breen’s Landscaping &amp; Gardening</title>
+  <meta name="description" content="Breen’s Landscaping & Gardening is a lawn and landscaping crew based in Bensalem, PA, working across Bucks County and Philadelphia.">
+  <meta name="theme-color" content="#0e2a1f">
+  <link rel="icon" href="assets/blg-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/blg.css?v=19">
+  <link rel="stylesheet" href="css/site.css?v=19">
+</head>
+<body class="blg-root">
+  <a class="skip blg-btn blg-btn--primary" href="#main">Skip to content</a>
+
+  <!-- Sticky header: hides on scroll down, returns on scroll up -->
+  <header class="blg-header" id="top">
+    <div class="blg-header__inner">
+      <a class="blg-brand" href="index.html" aria-label="Breen's Landscaping & Gardening, home">
+        <img src="assets/blg-logo.png" alt="" width="58" height="48">
+      </a>
+      <nav class="blg-nav" id="site-nav" aria-label="Main">
+        <a href="about.html" class="is-active" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="approach.html">Our approach</a>
+        <a href="contact.html">Contact</a>
+        <a class="blg-btn blg-btn--primary blg-nav__mobile-cta" href="#estimate" data-open-estimate>Get an estimate</a>
+      </nav>
+      <a class="blg-btn blg-btn--dark blg-btn--sm blg-header__cta" href="tel:+12154357010">Call (215) 435-7010</a>
+      <button class="blg-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="page-hero__title">About Breen’s</h1>
+        <p class="page-hero__lede">A lawn and landscaping crew based in Bensalem, PA.</p>
+      </div>
+    </section>
+    <section class="page-section page-section--paper">
+      <div class="wrap about-page">
+        <div class="about-page__photo"><img src="assets/owner.jpg" alt="The owner of Breen’s Landscaping &amp; Gardening in a lime BLG work shirt, arms crossed, smiling" loading="lazy"></div>
+        <div class="prose">
+          <p>Breen’s Landscaping &amp; Gardening mows, mulches, edges beds, plants and puts in lighting for homes across Bucks County and Philadelphia.</p>
+          <p>You’ll know the crew by the lime BLG shirts. Call or text <a href="tel:+12154357010">(215) 435-7010</a>, or send the estimate form, and we’ll talk through what your yard needs.</p>
+          <h2 class="about-page__title about-page__title--next">Where we work</h2>
+          <p>Bensalem, Bristol, Langhorne, Morrisville, Newtown Grant and Philadelphia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="cta-band blg-on-dark">
+      <div class="wrap cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">Get an estimate for your yard</h2>
+          <p class="cta-band__text">Tell us what you need, or call the crew directly.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="blg-btn blg-btn--primary" href="#estimate" data-open-estimate>Get an estimate</a>
+          <a class="cta-band__call" href="tel:+12154357010">Call (215) 435-7010</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estimate form, in a pop-up opened by every "estimate" button -->
+    <dialog class="estimate" id="estimate" aria-labelledby="estimate-title">
+      <button class="estimate__close" type="button" aria-label="Close">&times;</button>
+    <div class="quote">
+      <form class="form" id="estimate-form" novalidate>
+        <h3 class="form__title" id="estimate-title">Request an estimate</h3>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="field__error" id="e-name" aria-live="polite"></p></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone"><p class="field__error" id="e-phone" aria-live="polite"></p></div>
+        <div class="field field--full"><label for="f-address">Property address <span class="field__opt">(optional)</span></label><input id="f-address" name="address" autocomplete="street-address"></div>
+        <div class="field field--full">
+          <label for="f-service">Service <span class="field__opt">(optional)</span></label>
+          <select id="f-service" name="service">
+            <option value="" selected>Choose a service</option>
+            <option>Lawn mowing</option>
+            <option>Mulch</option>
+            <option>Bed edging and shrubs</option>
+            <option>Planting</option>
+            <option>Lighting</option>
+            <option>Seasonal cleanup</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="f-msg">About your yard <span class="field__opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
+        <div class="form__foot">
+          <p class="form__note">Opens your email app with this filled in</p>
+          <button class="blg-btn blg-btn--light" type="submit">Send request</button>
+        </div>
+      </form>
+      <div class="sent" id="estimate-sent" tabindex="-1" hidden>
+        <svg class="sent__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M14.5 24.5l6.5 6.5 12.5-13"/></svg>
+        <h3 class="sent__title">Your request is ready in your email app</h3>
+        <p class="sent__text">Press send there and it goes straight to Breen’s. If nothing opened, call or text <a href="tel:+12154357010">(215) 435-7010</a>.</p>
+        <dl class="sent__summary"></dl>
+        <button class="blg-btn blg-btn--ghost" type="button" id="estimate-edit">Edit request</button>
+      </div>
+    </div>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__main">
+      <div class="footer__info">
+        <p class="footer__name">Breen’s Landscaping &amp; Gardening</p>
+        <p class="footer__town">Bensalem, PA 19020</p>
+        <a class="footer__phone" href="tel:+12154357010">(215) 435-7010</a>
+        <a class="footer__email" href="mailto:breenslg@gmail.com">breenslg@gmail.com</a>
+      </div>
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top" aria-label="Breen’s Landscaping &amp; Gardening, back to top"><img src="assets/blg-logo.png" alt="" width="145" height="120"></a>
+        <div class="footer__social">
+          <a href="https://www.facebook.com/profile.php?id=61584619169318" target="_blank" rel="noopener" aria-label="Breen’s on Facebook (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="wrap">&copy; <span id="year">2026</span> Breen’s Landscaping &amp; Gardening</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=19"></script>
+</body>
+</html>
