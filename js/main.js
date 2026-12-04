@@ -239,8 +239,24 @@
     if (location.hash === '#estimate') openEstimate();
   }
 
-  // Estimate form: opens the visitor's email app with the request filled in, addressed to Breen's.
-  // Swap for a form service (Formspree, Netlify Forms, etc.) to receive requests without email.
+  // Estimate form: posts JSON to the Morgan Web Co form pipeline (dashboard.morganwebco.com/api/forms),
+  // which checks the Turnstile token, logs the lead to Breen's CRM and emails it.
+  // FORM_LIVE stays false on the mockup: nothing is sent and the success screen says so.
+  // To go live: set it to true, add the site's hostname to the Turnstile widget in Cloudflare,
+  // and add the site's row to the D1 sites table.
+  var FORM_LIVE = false;
+  var FORM_ENDPOINT = 'https://dashboard.morganwebco.com/api/forms';
+  if (FORM_LIVE) {
+    var check = document.getElementById('estimate-check');
+    check.hidden = false;
+    check.classList.add('cf-turnstile');
+    check.setAttribute('data-theme', 'dark');
+    check.setAttribute('data-size', 'flexible');
+    var ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    ts.async = true; ts.defer = true;
+    document.head.appendChild(ts);
+  }
   var form = document.getElementById('estimate-form');
   var sent = document.getElementById('estimate-sent');
   var checks = [
@@ -283,8 +299,17 @@
     });
   });
 
+  var formError = document.getElementById('estimate-error');
+  var submitBtn = form.querySelector('[type="submit"]');
+  var CALL_LINE = 'call or text <a href="tel:+12154357010">(215) 435-7010</a>';
+  function showFormError(html) {
+    formError.innerHTML = html;
+    formError.hidden = !html;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    showFormError('');
     var firstBad = null;
     checks.forEach(function (c) {
       var msg = c.test(c.input.value);
@@ -294,43 +319,76 @@
     if (firstBad) { firstBad.focus(); return; }
 
     var d = new FormData(form);
-    var service = d.get('service') || 'Not sure yet';
-    var subject = 'Estimate request: ' + service + ' (' + d.get('name').trim() + ')';
-    var body = [
-      'Name: ' + d.get('name').trim(),
-      'Phone: ' + d.get('phone').trim(),
-      'Property address: ' + (d.get('address') || '').trim(),
-      'Service: ' + service,
-      '',
-      (d.get('message') || '').trim()
-    ].join('\n');
+    var payload = {
+      name: (d.get('name') || '').trim(),
+      phone: (d.get('phone') || '').trim(),
+      address: (d.get('address') || '').trim(),
+      service: d.get('service') || 'Not sure yet',
+      message: (d.get('message') || '').trim(),
+      botcheck: d.get('botcheck') || '',
+      // Turnstile fills this in on its own; it goes to the server whole.
+      'cf-turnstile-response': d.get('cf-turnstile-response') || ''
+    };
+    if (!FORM_LIVE) { showSent(payload); return; }
+    if (!payload['cf-turnstile-response']) {
+      showFormError('The security check is still loading. Give it a moment and send again, or ' + CALL_LINE + '.');
+      return;
+    }
 
-    // The panel they filled in becomes the confirmation, at the same height so nothing below jumps.
+    var label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; });
+    }).then(function (json) {
+      if (!json || !json.ok) throw new Error('not sent');
+      showSent(payload);
+    }).catch(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+      if (window.turnstile) { try { window.turnstile.reset(); } catch (err) {} }
+      showFormError('Your request didn’t go through. Try again, or ' + CALL_LINE + ' and Breen’s will take it over the phone.');
+    });
+  });
+
+  // The panel they filled in becomes the confirmation, shown from its top.
+  function showSent(p) {
     var summary = sent.querySelector('.sent__summary');
     summary.textContent = '';
-    [['Name', d.get('name').trim()], ['Phone', d.get('phone').trim()], ['Address', (d.get('address') || '').trim()], ['Service', d.get('service')]]
+    [['Name', p.name], ['Phone', p.phone], ['Address', p.address], ['Service', form.elements.service.value]]
       .forEach(function (row) {
         if (!row[1]) return;
         var dt = document.createElement('dt'); dt.textContent = row[0];
         var dd = document.createElement('dd'); dd.textContent = row[1];
         summary.appendChild(dt); summary.appendChild(dd);
       });
-    sent.style.minHeight = form.offsetHeight + 'px';
+    document.getElementById('estimate-preview').hidden = FORM_LIVE;
     form.hidden = true;
     sent.hidden = false;
+    if (estimate) estimate.scrollTop = 0;
     sent.classList.remove('is-in'); void sent.offsetWidth; sent.classList.add('is-in');
     sent.focus({ preventScroll: true });
     clearDraft();
+    form.reset();
+    markService();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send request';
+    if (window.turnstile) { try { window.turnstile.reset(); } catch (err) {} }
+  }
 
-    window.location.href = 'mailto:breenslg@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-
-  // Back to the form with everything they typed still there.
-  document.getElementById('estimate-edit').addEventListener('click', function () {
-    sent.hidden = true;
-    sent.classList.remove('is-in');
-    form.hidden = false;
-    form.elements.name.focus();
+  // Done closes the pop-up; opening it again starts a fresh request.
+  document.getElementById('estimate-done').addEventListener('click', function () {
+    if (estimate && estimate.open) estimate.querySelector('.estimate__close').click();
+    setTimeout(function () {
+      sent.hidden = true;
+      sent.classList.remove('is-in');
+      form.hidden = false;
+    }, 200);
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();

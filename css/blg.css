@@ -201,6 +201,16 @@
 .field__error:empty { display: none; }
 .form__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .form__note { font: 400 14px/1.4 var(--font-sans); color: var(--muted-on-dark); margin: 0; }
+.form__note a { color: var(--white); text-underline-offset: 3px; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.form__check { min-height: 65px; }
+.form__check[hidden] { display: none; }
+.sent__preview { margin: 0; font: 400 14px/1.4 var(--font-sans); color: var(--muted-on-dark); }
+.sent__preview[hidden] { display: none; }
+.form__error { grid-column: 1 / -1; margin: 0; font: 500 14px/1.4 var(--font-sans); color: var(--error-on-dark); }
+.form__error a { color: inherit; }
+.form__error[hidden] { display: none; }
+.blg-btn[disabled] { opacity: .7; cursor: progress; }
 
 /* success: the panel the visitor filled in becomes the confirmation, at the same size */
 .sent { background: var(--evergreen-700); border-radius: var(--radius-md); padding: clamp(24px, 3vw, 40px); display: grid; align-content: start; justify-items: start; gap: var(--space-3); outline: none; }
@@ -221,6 +231,8 @@
 @keyframes sent-pop { from { transform: scale(.6); } }
 @keyframes sent-draw { from { stroke-dashoffset: 32; } }
 @media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
+/* Turnstile needs 300px of width, so phones get slimmer side padding in the pop-up. */
+@media (max-width: 420px) { .estimate .form, .estimate .sent { padding-left: 20px; padding-right: 20px; } }
 @media (prefers-reduced-motion: reduce) {
   .sent.is-in, .sent.is-in .sent__mark circle, .sent.is-in .sent__mark path { animation: none; }
   .sent.is-in { animation: sent-fade 200ms ease-out; }
@@ -298,7 +310,8 @@
 .footer__logo img { display: block; height: 120px; width: auto; }
 .footer__social { display: flex; gap: var(--space-2); }
 .footer__social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-pill); }
-.footer__social svg { width: 28px; height: 28px; fill: #1877f2; } /* Facebook keeps its own blue so it's recognised at a glance */
+.footer__social svg { width: 28px; height: 28px; }
+.footer__fb { fill: #1877f2; } /* Facebook and Instagram keep their own colours so they are recognised at a glance */
 .footer__bar { background: var(--evergreen); color: var(--muted-on-dark); font: 400 14px/1.5 var(--font-sans); padding: var(--space-4) 0; }
 @media (max-width: 860px) {
   .footer .footer__main { flex-direction: column; align-items: flex-start; padding-top: 64px; padding-bottom: 64px; }

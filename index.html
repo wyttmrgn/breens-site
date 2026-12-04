@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Breen's Landscaping &amp; Gardening | Lawn Care, Mulch &amp; Landscape Lighting</title>
+  <title>Lawn Care &amp; Landscaping in Bensalem, PA | Breen's Landscaping &amp; Gardening</title>
   <meta name="description" content="Breen's Landscaping & Gardening: weekly lawn care, fresh mulch and bed edging, planting and landscape lighting from a crew based in Bensalem, PA, working in Bristol, Langhorne, Morrisville, Newtown Grant and Philadelphia. Call (215) 435-7010.">
   <meta name="theme-color" content="#0e2a1f">
   <link rel="icon" href="assets/blg-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/blg.css?v=23">
-  <link rel="stylesheet" href="css/site.css?v=23">
+  <link rel="stylesheet" href="css/blg.css?v=24">
+  <link rel="stylesheet" href="css/site.css?v=24">
 </head>
 <body class="blg-root">
   <a class="skip blg-btn blg-btn--primary" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
       </video>
       <div class="blg-hero__shade"></div>
       <div class="blg-hero__content">
-        <h1 class="blg-hero__title">Lawn care and landscaping in Bucks County</h1>
+        <h1 class="blg-hero__title">Lawn care and landscaping in Bensalem, PA</h1>
         <div class="blg-hero__row">
           <div class="blg-hero__actions">
             <a class="blg-btn blg-btn--primary" href="#estimate" data-open-estimate>Get an estimate</a>
@@ -57,7 +57,7 @@
     <!-- Bridge: a pill on the hero's bottom edge, then one plain statement -->
     <section class="bridge" aria-label="About the work">
       <a class="blg-btn blg-btn--dark bridge__btn" href="#work">See our work</a>
-      <p class="bridge__text">Weekly mowing, fresh mulch, hand-cut bed edges, new plantings and roofline lights from a crew based in Bensalem.</p>
+      <p class="bridge__text">Weekly mowing, fresh mulch, hand-cut bed edges, new plantings and roofline lights from a crew based in Bensalem, working across Bucks County.</p>
     </section>
 
     <!-- Featured work carousel -->
@@ -115,22 +115,21 @@
       <p class="fw-cap"></p>
     </dialog>
 
-    <!-- Before & after: the section pins while you scroll, and the scroll wipes the
-         before photo away to reveal the finished job, like a mower pass.
-         PLACEHOLDER PHOTOS: swap both for a real before/after shot from the same spot. -->
+    <!-- Two finished beds: the section pins while you scroll, and the scroll wipes one
+         yard across to the next, like a mower pass. A real before and after of one yard
+         can replace this pair later (labels back to Before and After). -->
     <section class="reveal" id="before-after" aria-labelledby="reveal-title">
       <div class="reveal__stage">
         <div class="wrap reveal__inner">
           <div class="reveal__head">
-            <h2 class="reveal__title" id="reveal-title">Before and after</h2>
-            <p class="reveal__text">Keep scrolling to see the finished job.</p>
-            <p class="reveal__note">Placeholder photos for now: a before and after of the same yard goes here.</p>
+            <h2 class="reveal__title" id="reveal-title">Two front beds, finished</h2>
+            <p class="reveal__text">Keep scrolling to go from one yard to the next.</p>
           </div>
           <div class="reveal__frame" style="--pos: 50%">
-            <img class="reveal__img" src="assets/mulch-house.jpg" alt="Before: a front bed along the walk" loading="lazy">
-            <img class="reveal__img reveal__after" src="assets/front-mulch.jpg" alt="After: the bed edged, planted and freshly mulched" loading="lazy">
-            <span class="reveal__label reveal__label--after" aria-hidden="true">After</span>
-            <span class="reveal__label reveal__label--before" aria-hidden="true">Before</span>
+            <img class="reveal__img" src="assets/mulch-house.jpg" alt="A front bed edged along the walk, mulched and planted with spring bulbs" loading="lazy">
+            <img class="reveal__img reveal__after" src="assets/front-mulch.jpg" alt="A front bed mulched around boulders and path lights" loading="lazy">
+            <span class="reveal__label reveal__label--after" aria-hidden="true">Path lights</span>
+            <span class="reveal__label reveal__label--before" aria-hidden="true">Spring bulbs</span>
             <span class="reveal__line" aria-hidden="true"></span>
           </div>
         </div>
@@ -160,7 +159,7 @@
                 <li>Roofline, path and accent lighting</li>
                 <li>Spring and fall cleanups</li>
               </ul>
-              <p class="talk__text">Send a few details and Breen’s will put together an estimate. Your request opens in your email app, already filled in.</p>
+              <p class="talk__text">Send a few details and Breen’s will put together an estimate.</p>
               <a class="blg-btn blg-btn--primary talk__btn" href="#estimate" data-open-estimate>Request an estimate</a>
             </div>
             <div class="talk__photo"><img src="assets/owner.jpg" alt="The owner of Breen’s Landscaping &amp; Gardening in a lime BLG work shirt, arms crossed, smiling" width="1000" height="1792" loading="lazy"></div>
@@ -190,6 +189,7 @@
     <div class="quote">
       <form class="form" id="estimate-form" novalidate>
         <h3 class="form__title" id="estimate-title">Request an estimate</h3>
+        <input class="form__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="field__error" id="e-name" aria-live="polite"></p></div>
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone"><p class="field__error" id="e-phone" aria-live="polite"></p></div>
         <div class="field field--full"><label for="f-address">Property address <span class="field__opt">(optional)</span></label><input id="f-address" name="address" autocomplete="street-address"></div>
@@ -207,21 +207,49 @@
           </select>
         </div>
         <div class="field field--full"><label for="f-msg">About your yard <span class="field__opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
+        <div class="field--full form__check" id="estimate-check" data-sitekey="0x4AAAAAAFLY6LehAdeewofI" hidden></div>
+        <p class="form__error" id="estimate-error" role="alert" hidden></p>
         <div class="form__foot">
-          <p class="form__note">Opens your email app with this filled in</p>
+          <p class="form__note">Or call or text <a href="tel:+12154357010">(215) 435-7010</a></p>
           <button class="blg-btn blg-btn--light" type="submit">Send request</button>
         </div>
       </form>
       <div class="sent" id="estimate-sent" tabindex="-1" hidden>
         <svg class="sent__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M14.5 24.5l6.5 6.5 12.5-13"/></svg>
-        <h3 class="sent__title">Your request is ready in your email app</h3>
-        <p class="sent__text">Press send there and it goes straight to Breen’s. If nothing opened, call or text <a href="tel:+12154357010">(215) 435-7010</a>.</p>
+        <h3 class="sent__title">Request sent</h3>
+        <p class="sent__text">Breen’s has your details and will call you back. Need it sooner? Call or text <a href="tel:+12154357010">(215) 435-7010</a>.</p>
         <dl class="sent__summary"></dl>
-        <button class="blg-btn blg-btn--ghost" type="button" id="estimate-edit">Edit request</button>
+        <p class="sent__preview" id="estimate-preview" hidden>This is a preview of the site, so nothing was actually sent. Once it’s live, requests go straight to Breen’s CRM.</p>
+        <button class="blg-btn blg-btn--ghost" type="button" id="estimate-done">Done</button>
       </div>
     </div>
     </dialog>
   </main>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Breen's Landscaping & Gardening",
+    "url": "https://wyttmrgn.github.io/breens-site/",
+    "image": "https://wyttmrgn.github.io/breens-site/assets/blg-logo.png",
+    "telephone": "+1-215-435-7010",
+    "email": "breenslg@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bensalem", "addressRegion": "PA", "postalCode": "19020", "addressCountry": "US" },
+    "areaServed": [
+      { "@type": "Place", "name": "Bensalem, PA" },
+      { "@type": "Place", "name": "Bristol, PA" },
+      { "@type": "Place", "name": "Langhorne, PA" },
+      { "@type": "Place", "name": "Morrisville, PA" },
+      { "@type": "Place", "name": "Newtown Grant, PA" },
+      { "@type": "Place", "name": "Philadelphia, PA" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61584619169318",
+      "https://www.instagram.com/breens.lg/"
+    ]
+  }
+  </script>
 
   <footer class="footer">
     <div class="wrap footer__main">
@@ -235,7 +263,15 @@
         <a class="footer__logo" href="#top" aria-label="Breen’s Landscaping &amp; Gardening, back to top"><img src="assets/blg-logo.png" alt="" width="145" height="120"></a>
         <div class="footer__social">
           <a href="https://www.facebook.com/profile.php?id=61584619169318" target="_blank" rel="noopener" aria-label="Breen’s on Facebook (opens in a new tab)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+            <svg class="footer__fb" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+          </a>
+          <a href="https://www.instagram.com/breens.lg/" target="_blank" rel="noopener" aria-label="Breen’s on Instagram (opens in a new tab)">
+            <svg class="footer__ig" viewBox="0 0 24 24" aria-hidden="true">
+              <defs><linearGradient id="ig-grad" gradientUnits="userSpaceOnUse" x1="3" y1="21" x2="21" y2="3"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs>
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#ig-grad)" stroke-width="2"/>
+              <circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#ig-grad)" stroke-width="2"/>
+              <circle cx="17.5" cy="6.5" r="1.3" fill="url(#ig-grad)"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -245,6 +281,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=23"></script>
+  <script src="js/main.js?v=24"></script>
 </body>
 </html>
