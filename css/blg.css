@@ -272,12 +272,13 @@
 .bridge { position: relative; z-index: 1; padding: 0 var(--space-5); text-align: center; }
 .bridge__btn { position: relative; margin-top: -31px; min-height: 62px; padding: 0 48px; font-size: 22px; box-shadow: var(--shadow-raised); }
 .bridge__btn:active { transform: scale(.96); }
-.bridge__text { max-width: 62ch; margin: 32px auto 0; font: 400 20px/1.5 var(--font-sans); color: var(--muted); text-wrap: balance; }
-.bridge + .fw { padding-top: var(--space-7); }
+.bridge__text { max-width: 62ch; margin: 40px auto 0; font: 400 20px/1.5 var(--font-sans); color: var(--muted); text-wrap: balance; }
+.bridge + .fw { padding-top: 104px; }
 @media (max-width: 860px) {
   .bridge { padding: 0 var(--space-4); }
   .bridge__btn { min-height: 50px; margin-top: -25px; padding: 0 32px; font-size: 18px; }
-  .bridge__text { margin-top: 24px; font-size: 18px; text-align: left; }
+  .bridge__text { margin-top: 44px; font-size: 18px; }
+  .bridge + .fw { padding-top: 80px; }
 }
 
 /* ---------- Talk: contact cards (a large card with the estimate button and a photo, plus call/text and email cards) ---------- */
