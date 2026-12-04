@@ -6,7 +6,20 @@ Edit the page content below, or the shared parts in index.html, then run it agai
 """
 import re
 
-INDEX = open('index.html', encoding='utf-8').read()
+
+
+# Every heading (h1 to h6) capitalizes every word, hyphenated parts included.
+# Only text is changed: tags, attributes and entities like &amp; are left alone.
+def heading_case(html):
+    def cap_text(t):
+        return re.sub(r'(^|[\s\-(“"/])([a-z])', lambda m: m.group(1) + m.group(2).upper(), t)
+    def fix(m):
+        parts = re.split(r'(<[^>]+>|&[a-z#0-9]+;)', m.group(2))
+        return m.group(1) + ''.join(x if x.startswith(('<', '&')) else cap_text(x) for x in parts) + m.group(3)
+    return re.sub(r'(<h[1-6](?:\s[^>]*)?>)(.*?)(</h[1-6]>)', fix, html, flags=re.S)
+
+
+INDEX = heading_case(open('index.html', encoding='utf-8').read())
 
 # Set to True once before-and-after photo pairs are added to BEFORE_AFTER below:
 # the Projects menu item then opens a dropdown with "Projects" and "Before & after".
@@ -119,6 +132,7 @@ def build(filename, title, description, main, extra_dialogs='', cta=True):
     head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{description}">', head, flags=re.S)
     html = (head + '<body class="blg-root">\n' + shared_header(filename) + '\n\n  <main id="main">\n'
             + main + (CTA if cta else '') + '\n' + extra_dialogs + ESTIMATE + '\n  </main>\n\n' + FOOTER + '\n\n' + SCRIPT + '\n</body>\n</html>\n')
+    html = heading_case(html)
     open(filename, 'w', encoding='utf-8').write(html)
     print('built', filename)
 
@@ -276,8 +290,9 @@ build('before-after.html', 'Before & after',
 
 # keep the homepage menu identical to the inner pages
 home = open('index.html', encoding='utf-8').read()
+home_cased = heading_case(home)
 home2 = re.sub(r'(<nav class="blg-nav" id="site-nav" aria-label="Main">\n).*?(\n      </nav>)',
-               lambda m: m.group(1) + nav_html('index.html') + m.group(2), home, flags=re.S)
+               lambda m: m.group(1) + nav_html('index.html') + m.group(2), home_cased, flags=re.S)
 if home2 != home:
     open('index.html', 'w', encoding='utf-8').write(home2)
-    print('updated index.html menu')
+    print('updated index.html menu and headings')
