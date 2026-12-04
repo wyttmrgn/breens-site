@@ -65,7 +65,8 @@
 @media (min-width: 961px) { .blg-nav .blg-nav__mobile-cta { display: none; } }
 
 /* ---------- Hero (full-bleed video, giant headline bottom-left) ---------- */
-.blg-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--evergreen); }
+/* The hero stops short of the fold so the See Our Work pill and the white page under it show on the first screen: the page visibly carries on. */
+.blg-hero { position: relative; min-height: calc(100vh - 136px); min-height: calc(100svh - 136px); padding-top: 96px; box-sizing: border-box; display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--evergreen); }
 .blg-hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .blg-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,42,31,0) 35%, rgba(14,42,31,.35) 62%, rgba(14,42,31,.85) 100%); }
 .blg-hero__content { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--space-5) clamp(40px, 8vh, 96px); }
@@ -74,7 +75,7 @@
 .blg-hero__lede { font: 400 clamp(17px, 1.5vw, 20px)/1.5 var(--font-sans); max-width: 46ch; margin: 0; color: rgba(255,255,255,.92); }
 .blg-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .blg-hero__actions .blg-btn--primary { font-size: 27px; min-height: 0; padding: 0.5em 1em; }
-@media (max-width: 960px) { .blg-hero__content { padding: 0 var(--space-4) 40px; } }
+@media (max-width: 960px) { .blg-hero { min-height: calc(100svh - 112px); } .blg-hero__content { padding: 0 var(--space-4) 40px; } }
 
 /* ---------- Service card ---------- */
 .blg-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; color: var(--evergreen); text-decoration: none; transition: border-color .2s; height: 100%; }
@@ -268,14 +269,14 @@
 
 /* ---------- Bridge (pill straddling the hero's bottom edge, then a centred statement) ---------- */
 .bridge { position: relative; z-index: 1; padding: 0 var(--space-5); text-align: center; }
-.bridge__btn { position: relative; transform: translateY(-50%); min-height: 62px; padding: 0 48px; font-size: 22px; box-shadow: var(--shadow-raised); }
-.bridge__btn:active { transform: translateY(-50%) scale(.96); }
-.bridge__text { max-width: 62ch; margin: var(--space-6) auto 0; font: 400 20px/1.5 var(--font-sans); color: var(--muted); text-wrap: balance; }
+.bridge__btn { position: relative; margin-top: -31px; min-height: 62px; padding: 0 48px; font-size: 22px; box-shadow: var(--shadow-raised); }
+.bridge__btn:active { transform: scale(.96); }
+.bridge__text { max-width: 62ch; margin: 32px auto 0; font: 400 20px/1.5 var(--font-sans); color: var(--muted); text-wrap: balance; }
 .bridge + .fw { padding-top: var(--space-7); }
 @media (max-width: 860px) {
   .bridge { padding: 0 var(--space-4); }
-  .bridge__btn { min-height: 50px; padding: 0 32px; font-size: 18px; }
-  .bridge__text { margin-top: var(--space-4); font-size: 18px; text-align: left; }
+  .bridge__btn { min-height: 50px; margin-top: -25px; padding: 0 32px; font-size: 18px; }
+  .bridge__text { margin-top: 24px; font-size: 18px; text-align: left; }
 }
 
 /* ---------- Talk: contact cards (a large card with the estimate button and a photo, plus call/text and email cards) ---------- */
