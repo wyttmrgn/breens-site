@@ -279,12 +279,8 @@
     var calls = of('call'), texts = of('text'), visits = of('visit');
     var newCall = fresh.filter(function (l) { return !l.text; }), newText = fresh.filter(function (l) { return l.text; });
     var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; }).reduce(function (t, l) { return t + l.budget; }, 0);
-    var meter = function (label, done, total) { return '<li class="' + (done ? 'used' : '') + '">' + label + ' <strong>' + done + '/' + (done + total) + '</strong></li>'; };
     view.innerHTML = '<h1 class="day">' + date(NOW) + '</h1>'
-      + '<ul class="meters" aria-label="Done today">'
-      + meter('Calls', DONE.call, calls.length + newCall.length)
-      + meter('Texts', DONE.text, texts.length + newText.length)
-      + meter('Site visits', DONE.visit, visits.length)
+      + '<ul class="meters" aria-label="This month">'
       + '<li>Quotes out <strong>' + LEADS.filter(function (l) { return l.status === 'quote_sent'; }).length + '</strong></li>'
       + '<li>Won this month <strong>' + money(won) + '</strong></li></ul>'
       + '<h2>Due (' + due.length + ')</h2>'
