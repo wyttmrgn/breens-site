@@ -8,15 +8,91 @@ import re
 
 
 
-# Every heading (h1 to h6) capitalizes every word, hyphenated parts included.
-# Only text is changed: tags, attributes and entities like &amp; are left alone.
+# Title case (Chicago style) for headings, buttons, menu and CTA links, form labels,
+# select options and short label-like text. Body copy, phone, email and user data are untouched.
+# Short words stay lowercase unless first or last, or first after a period, question mark or colon.
+# Both halves of a hyphenated compound are capitalized; all-caps words (PA) are kept.
+SMALL = {'a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'as', 'at', 'by', 'in', 'of', 'on',
+         'per', 'to', 'via', 'from', 'into', 'onto', 'with', 'through'}
+# Words that stay capitalized as part of a verb, not a place or time ("Came In Today").
+PHRASAL = {('came', 'in'), ('check', 'in'), ('sign', 'up'), ('log', 'in'), ('drop', 'off')}
+
+
+def title_case(text, at_start=True, at_end=True):
+    tokens = re.split(r'(\s+)', text)
+    word_idx = [k for k, t in enumerate(tokens) if re.search(r'[A-Za-z]', t)]
+    out, prev_word, force = [], '', at_start
+    for k, t in enumerate(tokens):
+        if k not in word_idx:
+            out.append(t)
+            continue
+        first = force
+        last = at_end and k == word_idx[-1]
+        parts = t.split('-')
+        new_parts = []
+        for n, part in enumerate(parts):
+            m = re.match(r'^([^A-Za-z]*)([A-Za-z][A-Za-z’\']*)(.*)$', part)
+            if not m:
+                new_parts.append(part)
+                continue
+            lead, word, tail = m.groups()
+            low = word.lower()
+            if len(word) > 1 and word.isupper():
+                pass  # PA, BBB
+            elif low in SMALL and not (n == 0 and first) and not (n == len(parts) - 1 and last) \
+                    and (prev_word, low) not in PHRASAL:
+                word = low
+            else:
+                word = word[0].upper() + word[1:]
+            new_parts.append(lead + word + tail)
+        t2 = '-'.join(new_parts)
+        out.append(t2)
+        prev_word = re.sub(r'[^a-z]', '', t2.split('-')[-1].lower())
+        force = bool(re.search(r'[.?!:]["”’)]*$', t))
+    return ''.join(out)
+
+
+def _case_inner(inner):
+    """Title-case the text of one element, leaving tags, entities and (optional) hints alone."""
+    parts = re.split(r'(<[^>]+>|&[a-z#0-9]+;)', inner)
+    texts = [k for k, x in enumerate(parts) if x and not x.startswith(('<', '&')) and re.search(r'[A-Za-z]', x)]
+    skip = 0
+    for k, x in enumerate(parts):
+        if x.startswith('<span class="field__opt"'):
+            skip = 1
+        elif skip and x.startswith('</span'):
+            skip = 0
+        elif k in texts and not skip:
+            parts[k] = title_case(x, at_start=(k == texts[0]), at_end=(k == texts[-1]))
+    return ''.join(parts)
+
+
+TC_TAGS = r'h[1-6]|button|label|option|legend|summary'
+TC_CLASSES = ('reveal__label', 'tmap__town', 'svc-row__link', 'cta-band__call')
+
+
 def heading_case(html):
-    def cap_text(t):
-        return re.sub(r'(^|[\s\-(“"/])([a-z])', lambda m: m.group(1) + m.group(2).upper(), t)
     def fix(m):
-        parts = re.split(r'(<[^>]+>|&[a-z#0-9]+;)', m.group(2))
-        return m.group(1) + ''.join(x if x.startswith(('<', '&')) else cap_text(x) for x in parts) + m.group(3)
-    return re.sub(r'(<h[1-6](?:\s[^>]*)?>)(.*?)(</h[1-6]>)', fix, html, flags=re.S)
+        return m.group(1) + _case_inner(m.group(3)) + m.group(4)
+    html = re.sub(r'(<(%s)(?:\s[^>]*)?>)(.*?)(</\2>)' % TC_TAGS, fix, html, flags=re.S)
+
+    # Links: menu, buttons and CTA links. Email links and anything with an @ are left alone.
+    def fix_a(m):
+        attrs, inner = m.group(1), m.group(2)
+        if 'footer__email' in attrs or 'mailto:' in attrs or '@' in inner:
+            return m.group(0)
+        return '<a' + attrs + '>' + _case_inner(inner) + '</a>'
+    html = re.sub(r'<a(\s[^>]*)?>(.*?)</a>', lambda m: fix_a(m) if m.group(1) is not None else m.group(0), html, flags=re.S)
+
+    # Short label-like spans.
+    def fix_span(m):
+        return m.group(1) + _case_inner(m.group(2)) + '</span>'
+    html = re.sub(r'(<span class="(?:%s)[^"]*"[^>]*>)(.*?)</span>' % '|'.join(TC_CLASSES), fix_span, html, flags=re.S)
+    html = re.sub(r'(<small>)(.*?)(</small>)', lambda m: m.group(1) + _case_inner(m.group(2)) + m.group(3), html)
+
+    # Buttons that pre-select a service must match the option text exactly.
+    html = re.sub(r'data-service="([^"]*)"', lambda m: 'data-service="%s"' % title_case(m.group(1)), html)
+    return html
 
 
 INDEX = heading_case(open('index.html', encoding='utf-8').read())
@@ -293,6 +369,7 @@ home = open('index.html', encoding='utf-8').read()
 home_cased = heading_case(home)
 home2 = re.sub(r'(<nav class="blg-nav" id="site-nav" aria-label="Main">\n).*?(\n      </nav>)',
                lambda m: m.group(1) + nav_html('index.html') + m.group(2), home_cased, flags=re.S)
+home2 = heading_case(home2)
 if home2 != home:
     open('index.html', 'w', encoding='utf-8').write(home2)
     print('updated index.html menu and headings')

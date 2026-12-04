@@ -288,7 +288,7 @@
   }
   // Once a field has been flagged, its message clears as soon as the entry is fixed.
   // Keep a draft as people type, so a reload or a return visit opens where they stopped.
-  var DRAFT_KEY = 'blg-estimate-draft';
+  var DRAFT_KEY = 'blg-estimate-draft-v2'; // v2: service options moved to title case
   var draftFields = ['name', 'phone', 'address', 'service', 'message'];
   var serviceSelect = form.elements.service;
   function markService() { serviceSelect.classList.toggle('is-empty', !serviceSelect.value); }
@@ -336,7 +336,7 @@
       name: (d.get('name') || '').trim(),
       phone: (d.get('phone') || '').trim(),
       address: (d.get('address') || '').trim(),
-      service: d.get('service') || 'Not sure yet',
+      service: d.get('service') || 'Not Sure Yet',
       message: (d.get('message') || '').trim(),
       botcheck: d.get('botcheck') || '',
       // Turnstile fills this in on its own; it goes to the server whole.
@@ -390,7 +390,7 @@
     form.reset();
     markService();
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Send request';
+    submitBtn.textContent = 'Send Request';
     if (window.turnstile) { try { window.turnstile.reset(); } catch (err) {} }
   }
 
