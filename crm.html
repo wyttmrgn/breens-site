@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0e2a1f">
-  <title>Today · Leads · Breen’s</title>
+  <title>New leads · Leads · Breen’s</title>
   <link rel="icon" href="assets/blg-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +63,10 @@
     .card-name:hover { text-decoration: underline; }
     .sub { color: var(--muted); font-size: 15px; }
     .card > .mono { margin-top: 6px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-top .tag { flex: none; margin-top: 3px; }
+    dl.mini { margin-top: 12px; font-size: 14px; grid-template-columns: 64px 1fr; gap: 4px 10px; }
+    h1.day + .mono { margin-bottom: 4px; }
     .quote { margin-top: 10px; border-left: 3px solid var(--lime); padding-left: 10px; font-size: 15px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .actions .btn, .actions button { min-height: 48px; padding: 0 20px; font-size: 15px; }
@@ -171,7 +175,7 @@
     <div class="top-right"><p id="status" class="mono"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
   </header>
   <nav id="nav" aria-label="Screens">
-    <a href="#/" data-screen="">Today</a>
+    <a href="#/" data-screen="">New leads</a>
     <a href="#/board" data-screen="board">Board</a>
     <a href="#/leads" data-screen="leads">Leads</a>
   </nav>
@@ -243,51 +247,31 @@
   }
   function svcShort(s) { return { 'Bed edging and shrubs': 'Beds and shrubs', 'Seasonal cleanup': 'Cleanup' }[s] || s; }
 
-  // ---------- Today ----------
-  function todayCard(l, kind) {
-    var line, actions;
-    if (kind === 'new') {
-      line = 'New · came in ' + since(l.at) + ' · ' + (l.manual ? 'added by hand' : 'website form');
-    } else {
-      var late = Math.round((NOW - l.next.due) / DAY);
-      var e = last(l);
-      line = esc(l.next.what) + (late > 0 ? ' · ' + late + (late === 1 ? ' day' : ' days') + ' late' : '') + (e ? ' · last: ' + esc(e.how) + ' ' + date(e.at) : '') + (l.budget ? ' · ' + money(l.budget) : '');
-    }
-    var how = kind === 'new' ? (l.text ? 'text' : 'call') : l.next.kind;
-    if (how === 'visit') {
-      actions = '<a class="btn primary" href="#/lead/' + l.id + '">Open lead</a><button type="button" data-log="visit" data-id="' + l.id + '">Visit done</button>';
-    } else if (how === 'text') {
-      actions = '<a class="btn primary" href="sms:' + tel(l) + '" data-sample>Text ' + esc(l.phone) + '</a><button type="button" data-log="text" data-id="' + l.id + '">Log text</button>';
-    } else {
-      actions = '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><button type="button" data-log="call" data-id="' + l.id + '">Log call</button>';
-    }
-    return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
+  // ---------- New leads ----------
+  function newCard(l) {
+    var today = NOW - l.at < DAY;
+    return '<li class="card"><div class="card-top"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
+      + '<span class="tag hot">' + (today ? 'New today' : 'New') + '</span></div>'
       + '<p class="sub">' + esc(town(l)) + ' · ' + esc(l.service) + '</p>'
-      + '<p class="mono">' + line + '</p>'
-      + (kind === 'new' && l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '')
-      + '<div class="actions">' + actions + '</div></li>';
-  }
-  function group(title, list, kind) {
-    if (!list.length) return '';
-    return '<div><h3>' + title + '</h3><ul class="cards">' + list.map(function (l) { return todayCard(l, kind); }).join('') + '</ul></div>';
+      + '<p class="mono">Came in ' + since(l.at) + ' · ' + (l.manual ? 'added by hand' : 'website form') + '</p>'
+      + (l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '<p class="quote" style="color:var(--muted)">No message</p>')
+      + '<dl class="mini"><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Address</dt><dd>' + esc(l.address) + '</dd></dl>'
+      + '<div class="actions"><a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call</a>'
+      + '<a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>'
+      + '<button type="button" data-contacted="' + l.id + '">Mark contacted</button></div></li>';
   }
   function renderToday() {
-    var due = LEADS.filter(function (l) { return l.next && l.next.due <= NOW + DAY / 2 && l.status !== 'won' && l.status !== 'lost'; })
-      .sort(function (a, b) { return a.next.due - b.next.due; });
     var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
-    var of = function (k) { return due.filter(function (l) { return l.next.kind === k; }); };
-    var calls = of('call'), texts = of('text'), visits = of('visit');
-    var newCall = fresh.filter(function (l) { return !l.text; }), newText = fresh.filter(function (l) { return l.text; });
-    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; }).reduce(function (t, l) { return t + l.budget; }, 0);
-    view.innerHTML = '<h1 class="day">' + date(NOW) + '</h1>'
-      + '<ul class="meters" aria-label="This month">'
-      + '<li>Quotes out <strong>' + LEADS.filter(function (l) { return l.status === 'quote_sent'; }).length + '</strong></li>'
-      + '<li>Won this month <strong>' + money(won) + '</strong></li></ul>'
-      + '<h2>Due (' + due.length + ')</h2>'
-      + (due.length ? '<div class="groups">' + group('Site visits', visits, 'due') + group('Call', calls, 'due') + group('Text', texts, 'due') + '</div>' : '<p class="empty">Nothing due. Nice.</p>')
-      + '<hr><h2>New to contact (' + fresh.length + ')</h2>'
-      + (fresh.length ? '<div class="groups">' + group('Call', newCall, 'new') + group('Text', newText, 'new') + '</div>' : '<p class="empty">Every new lead has been contacted.</p>');
-    status.textContent = (due.length + fresh.length) + ' to do';
+    var today = fresh.filter(function (l) { return NOW - l.at < DAY; });
+    var earlier = fresh.filter(function (l) { return NOW - l.at >= DAY; });
+    var list = function (items) { return '<ul class="cards">' + items.map(newCard).join('') + '</ul>'; };
+    view.innerHTML = '<h1 class="day">New leads</h1>'
+      + '<p class="mono">' + date(NOW) + ' · ' + (fresh.length ? fresh.length + (fresh.length === 1 ? ' lead' : ' leads') + ' waiting to hear back' : 'all caught up') + '</p>'
+      + (fresh.length
+        ? (today.length ? '<h2>Came in today (' + today.length + ')</h2>' + list(today) : '')
+          + (earlier.length ? '<h2>Earlier (' + earlier.length + ')</h2>' + list(earlier) : '')
+        : '<p class="empty">No new leads right now. New estimate requests from your website show up here.</p>');
+    status.textContent = fresh.length + ' new';
   }
 
   // ---------- Board ----------
@@ -379,8 +363,8 @@
   }
 
   // ---------- Router ----------
-  var SCREENS = { '': 'Today', board: 'Board', leads: 'All leads' };
-  var BACK = '#/', BACK_LABEL = 'Today', current = null;
+  var SCREENS = { '': 'New leads', board: 'Board', leads: 'All leads' };
+  var BACK = '#/', BACK_LABEL = 'New leads', current = null;
   function parse() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     if (p[0] === 'lead' && /^\d+$/.test(p[1] || '')) return { screen: 'lead', id: +p[1] };
@@ -421,9 +405,17 @@
   function restore(l, s, kind) { l.status = s.status; l.next = s.next; l.log = s.log; DONE[kind]--; }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-sample],[data-log],[data-svc],[data-stagef],[data-col],[data-note]');
+    var t = e.target.closest('[data-sample],[data-contacted],[data-log],[data-svc],[data-stagef],[data-col],[data-note]');
     if (!t) return;
     if (t.hasAttribute('data-sample')) { e.preventDefault(); toast('Sample lead. On the real tracker this dials or texts from your phone.'); return; }
+    if (t.dataset.contacted) {
+      var c = byId(+t.dataset.contacted), was = { status: c.status, log: c.log.slice() };
+      c.status = 'contacted';
+      c.log.push({ how: 'Contacted', at: Date.now(), what: 'Marked contacted from New leads' });
+      refresh();
+      toast(c.name + ' moved to contacted.', function () { c.status = was.status; c.log = was.log; });
+      return;
+    }
     if (t.dataset.log) {
       var l = byId(+t.dataset.id), kind = t.dataset.log, s = snapshot(l);
       DONE[kind]++;
