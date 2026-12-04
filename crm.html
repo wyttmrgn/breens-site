@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0e2a1f">
-  <title>New leads · Leads · Breen’s</title>
+  <title>New Leads · Leads · Breen’s</title>
   <link rel="icon" href="assets/blg-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,10 +172,10 @@
 <body>
   <header class="top">
     <a class="brand" href="#/"><img src="assets/blg-logo.png" alt="Breen’s Landscaping &amp; Gardening" width="58" height="48"><b>Leads<span>.</span></b></a>
-    <div class="top-right"><p id="status" class="mono"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
+    <div class="top-right"><p id="status" class="mono"></p><span class="sample" title="Every name, number and address here is made up">Sample Data</span></div>
   </header>
   <nav id="nav" aria-label="Screens">
-    <a href="#/" data-screen="">New leads</a>
+    <a href="#/" data-screen="">New Leads</a>
     <a href="#/board" data-screen="board">Board</a>
     <a href="#/leads" data-screen="leads">Leads</a>
   </nav>
@@ -186,34 +186,34 @@
 <script>
 (function () {
   var STAGES = [
-    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site visit' },
-    { key: 'quote_sent', label: 'Quote sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
+    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site Visit' },
+    { key: 'quote_sent', label: 'Quote Sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
   ];
-  var SERVICES = ['Lawn mowing', 'Mulch', 'Bed edging and shrubs', 'Planting', 'Lighting', 'Seasonal cleanup'];
+  var SERVICES = ['Lawn Mowing', 'Mulch', 'Bed Edging and Shrubs', 'Planting', 'Lighting', 'Seasonal Cleanup'];
   var DAY = 864e5, NOW = Date.now();
   function ago(d, h) { return NOW - d * DAY - (h || 0) * 36e5; }
 
   // Made-up leads. Fields match the estimate form (name, phone, address, service, message) plus the dashboard's budget.
   // log: [how, days ago, what happened]. next: what Ryan does next and when it is due (days from now, negative = late).
   var LEADS = [
-    { name: 'Dana Whitfield', phone: '(215) 555-0142', address: '41 Linden Ave, Bensalem', service: 'Seasonal cleanup', message: 'Leaves everywhere after the big oak dropped. Front and back, plus the gutters if you do those.', status: 'new', at: ago(0, 2) },
+    { name: 'Dana Whitfield', phone: '(215) 555-0142', address: '41 Linden Ave, Bensalem', service: 'Seasonal Cleanup', message: 'Leaves everywhere after the big oak dropped. Front and back, plus the gutters if you do those.', status: 'new', at: ago(0, 2) },
     { name: 'Marcus Reyes', phone: '(267) 555-0187', address: '908 Bristol Pike, Bristol', service: 'Lighting', message: 'Want path lights up the front walk and something on the two maples before the holidays.', status: 'new', at: ago(0, 6), text: true },
     { name: 'Priya Natarajan', phone: '(215) 555-0119', address: '12 Fernwood Ct, Newtown Grant', service: 'Planting', message: 'Looking to replace three dead boxwoods by the porch. Open to ideas.', status: 'new', at: ago(1, 3), text: true },
-    { name: 'Nora Feeney', phone: '(215) 555-0138', address: '15 Radcliffe St, Bristol', service: 'Seasonal cleanup', message: 'Just bought the house, yard is a mess. Would love someone to come look and tell me what it needs.', status: 'new', at: ago(1, 8) },
+    { name: 'Nora Feeney', phone: '(215) 555-0138', address: '15 Radcliffe St, Bristol', service: 'Seasonal Cleanup', message: 'Just bought the house, yard is a mess. Would love someone to come look and tell me what it needs.', status: 'new', at: ago(1, 8) },
     { name: 'Owen Gallagher', phone: '(267) 555-0102', address: '47 Durham Rd, Langhorne', service: 'Lighting', message: 'Roofline lights, about 120 feet. Need them up by the 15th.', status: 'new', at: ago(0, 1) },
-    { name: 'Tom Kowalski', phone: '(215) 555-0163', address: '230 Hulmeville Rd, Langhorne', service: 'Seasonal cleanup', message: 'Fall cleanup and cut back the perennial beds.', status: 'contacted', at: ago(4), log: [['Call', 2, 'No answer, left a voicemail']], next: ['call', -1, 'Call back'] },
+    { name: 'Tom Kowalski', phone: '(215) 555-0163', address: '230 Hulmeville Rd, Langhorne', service: 'Seasonal Cleanup', message: 'Fall cleanup and cut back the perennial beds.', status: 'contacted', at: ago(4), log: [['Call', 2, 'No answer, left a voicemail']], next: ['call', -1, 'Call back'] },
     { name: 'Sofia Lindqvist', phone: '(267) 555-0193', address: '88 Station Ave, Bensalem', service: 'Planting', message: 'Small garden bed by the patio. Low maintenance plants please.', status: 'contacted', at: ago(6), log: [['Text', 4, 'Wants a visit after the 15th']], next: ['text', 0, 'Text to book a visit'] },
-    { name: 'Derek Huang', phone: '(215) 555-0154', address: '310 Knights Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing next season. Also interested in aeration.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
+    { name: 'Derek Huang', phone: '(215) 555-0154', address: '310 Knights Rd, Bensalem', service: 'Lawn Mowing', message: 'Weekly mowing next season. Also interested in aeration.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
     { name: 'Alicia Brennan', phone: '(267) 555-0124', address: '77 Penn St, Morrisville', service: 'Mulch', message: 'Front beds need fresh mulch, brown not red. About 6 beds.', status: 'site_visit', at: ago(5), log: [['Call', 4, 'Booked visit for today, 9:00 AM']], next: ['visit', 0, 'Site visit 9:00 AM'] },
-    { name: 'Heather Monroe', phone: '(215) 555-0171', address: '64 Sycamore Ln, Newtown Grant', service: 'Bed edging and shrubs', message: 'Re-edge all beds and trim the hedges along the driveway.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
-    { name: 'Kevin Ostrowski', phone: '(215) 555-0178', address: '1415 Byberry Rd, Philadelphia', service: 'Bed edging and shrubs', message: 'Shrubs are overgrown and covering the front windows. Need them shaped and beds re-edged.', status: 'quote_sent', budget: 1450, at: ago(9), log: [['Visit', 7, 'Measured, about 40 feet of shrubs'], ['Email', 5, 'Quote sent, $1,450']], next: ['call', -2, 'Follow up on quote'] },
-    { name: 'Rachel Ambrose', phone: '(215) 555-0131', address: '19 Ford Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing starting in spring. Corner lot, medium yard.', status: 'quote_sent', budget: 1800, at: ago(10), log: [['Text', 6, 'Quote sent, $1,800 for the season']], next: ['text', 0, 'Follow up on quote'] },
+    { name: 'Heather Monroe', phone: '(215) 555-0171', address: '64 Sycamore Ln, Newtown Grant', service: 'Bed Edging and Shrubs', message: 'Re-edge all beds and trim the hedges along the driveway.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
+    { name: 'Kevin Ostrowski', phone: '(215) 555-0178', address: '1415 Byberry Rd, Philadelphia', service: 'Bed Edging and Shrubs', message: 'Shrubs are overgrown and covering the front windows. Need them shaped and beds re-edged.', status: 'quote_sent', budget: 1450, at: ago(9), log: [['Visit', 7, 'Measured, about 40 feet of shrubs'], ['Email', 5, 'Quote sent, $1,450']], next: ['call', -2, 'Follow up on quote'] },
+    { name: 'Rachel Ambrose', phone: '(215) 555-0131', address: '19 Ford Rd, Bensalem', service: 'Lawn Mowing', message: 'Weekly mowing starting in spring. Corner lot, medium yard.', status: 'quote_sent', budget: 1800, at: ago(10), log: [['Text', 6, 'Quote sent, $1,800 for the season']], next: ['text', 0, 'Follow up on quote'] },
     { name: 'Carla Mendes', phone: '(267) 555-0166', address: '5 Elm Ave, Morrisville', service: 'Planting', message: 'Two dogwoods in the front yard.', status: 'quote_sent', budget: 760, at: ago(12), log: [['Visit', 9, 'Picked spots by the walk'], ['Text', 8, 'Quote sent, $760']], next: ['call', -4, 'Follow up on quote'] },
     { name: 'Gina Castellano', phone: '(267) 555-0156', address: '3 Mill Creek Rd, Bristol', service: 'Mulch', message: 'Mulch and edging for front and side beds.', status: 'won', budget: 980, at: ago(14), log: [['Text', 12, 'Quote sent, $980'], ['Call', 10, 'Said yes, booked for Tuesday'], ['Job', 3, 'Done, sent before and after photos']] },
     { name: 'Brian Leary', phone: '(215) 555-0109', address: '560 Woodbourne Rd, Langhorne', service: 'Lighting', message: 'Roofline lights for the holidays, same as the neighbors.', status: 'won', budget: 1250, at: ago(15), log: [['Call', 13, 'Said yes'], ['Job', 0, 'Install set for Dec 6']] },
-    { name: 'Luis Ortega', phone: '(267) 555-0115', address: '1120 Street Rd, Bensalem', service: 'Seasonal cleanup', message: '', status: 'won', budget: 640, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
+    { name: 'Luis Ortega', phone: '(267) 555-0115', address: '1120 Street Rd, Bensalem', service: 'Seasonal Cleanup', message: '', status: 'won', budget: 640, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
     { name: 'Patrice Dunn', phone: '(215) 555-0183', address: '22 Oak Ave, Bensalem', service: 'Mulch', message: 'Red mulch for the island bed and the front.', status: 'won', budget: 540, at: ago(20), log: [['Text', 18, 'Said yes'], ['Job', 15, 'Done']] },
-    { name: 'James Okafor', phone: '(215) 555-0147', address: '201 Pine St, Morrisville', service: 'Lawn mowing', message: 'Every other week mowing.', status: 'lost', budget: 900, at: ago(22), log: [['Text', 18, 'Quote sent, $900'], ['Text', 12, 'Went with a cheaper quote']] },
+    { name: 'James Okafor', phone: '(215) 555-0147', address: '201 Pine St, Morrisville', service: 'Lawn Mowing', message: 'Every other week mowing.', status: 'lost', budget: 900, at: ago(22), log: [['Text', 18, 'Quote sent, $900'], ['Text', 12, 'Went with a cheaper quote']] },
     { name: 'Wendy Pratt', phone: '(267) 555-0129', address: '9 Cedar Ln, Newtown Grant', service: 'Planting', message: 'Privacy trees along the back fence.', status: 'lost', at: ago(25), log: [['Call', 23, 'Out of budget for now, try in spring']] }
   ];
   LEADS.forEach(function (l, i) {
@@ -245,30 +245,30 @@
     var cls = l.status === 'new' ? ' hot' : l.status === 'lost' ? ' warn' : '';
     return '<span class="tag' + cls + '">' + esc(stage(l).label) + '</span>';
   }
-  function svcShort(s) { return { 'Bed edging and shrubs': 'Beds and shrubs', 'Seasonal cleanup': 'Cleanup' }[s] || s; }
+  function svcShort(s) { return { 'Bed Edging and Shrubs': 'Beds and Shrubs', 'Seasonal Cleanup': 'Cleanup' }[s] || s; }
 
   // ---------- New leads ----------
   function newCard(l) {
     var today = NOW - l.at < DAY;
     return '<li class="card"><div class="card-top"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
-      + '<span class="tag hot">' + (today ? 'New today' : 'New') + '</span></div>'
+      + '<span class="tag hot">' + (today ? 'New Today' : 'New') + '</span></div>'
       + '<p class="sub">' + esc(town(l)) + ' · ' + esc(l.service) + '</p>'
       + '<p class="mono">Came in ' + since(l.at) + ' · ' + (l.manual ? 'added by hand' : 'website form') + '</p>'
       + (l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '<p class="quote" style="color:var(--muted)">No message</p>')
       + '<dl class="mini"><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Address</dt><dd>' + esc(l.address) + '</dd></dl>'
       + '<div class="actions"><a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call</a>'
       + '<a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a>'
-      + '<button type="button" data-contacted="' + l.id + '">Mark contacted</button></div></li>';
+      + '<button type="button" data-contacted="' + l.id + '">Mark Contacted</button></div></li>';
   }
   function renderToday() {
     var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
     var today = fresh.filter(function (l) { return NOW - l.at < DAY; });
     var earlier = fresh.filter(function (l) { return NOW - l.at >= DAY; });
     var list = function (items) { return '<ul class="cards">' + items.map(newCard).join('') + '</ul>'; };
-    view.innerHTML = '<h1 class="day">New leads</h1>'
+    view.innerHTML = '<h1 class="day">New Leads</h1>'
       + '<p class="mono">' + date(NOW) + ' · ' + (fresh.length ? fresh.length + (fresh.length === 1 ? ' lead' : ' leads') + ' waiting to hear back' : 'all caught up') + '</p>'
       + (fresh.length
-        ? (today.length ? '<h2>Came in today (' + today.length + ')</h2>' + list(today) : '')
+        ? (today.length ? '<h2>Came In Today (' + today.length + ')</h2>' + list(today) : '')
           + (earlier.length ? '<h2>Earlier (' + earlier.length + ')</h2>' + list(earlier) : '')
         : '<p class="empty">No new leads right now. New estimate requests from your website show up here.</p>');
     status.textContent = fresh.length + ' new';
@@ -291,7 +291,7 @@
   function renderBoard() {
     var list = bySvc(LEADS);
     view.innerHTML = '<div class="filters board-filters"><div class="chip-rows">' + svcChips(LEADS) + '</div>'
-      + '<select id="town" aria-label="Town"><option value="">All towns</option>' + ['Bensalem', 'Bristol', 'Langhorne', 'Morrisville', 'Newtown Grant', 'Philadelphia'].map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
+      + '<select id="town" aria-label="Town"><option value="">All Towns</option>' + ['Bensalem', 'Bristol', 'Langhorne', 'Morrisville', 'Newtown Grant', 'Philadelphia'].map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
       + '<div class="chips board-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s) {
         return '<button type="button" data-col="' + s.key + '" aria-pressed="' + (F.col === s.key) + '">' + s.label + ' <small>' + list.filter(function (l) { return (!F.town || town(l) === F.town) && l.status === s.key; }).length + '</small></button>';
       }).join('') + '</div>'
@@ -300,7 +300,7 @@
         return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + s.label + ' (' + items.length + ')</h2>'
           + '<ul class="cards">' + (items.length ? items.map(function (l) {
             return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a><p class="sub">' + esc(town(l)) + '</p>'
-              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">By hand</span>' : '') + '</div>'
+              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">By Hand</span>' : '') + '</div>'
               + stageSelect(l) + '</li>';
           }).join('') : '<li class="mono" style="padding:6px 2px">Nothing here</li>') + '</ul></section>';
       }).join('') + '</div>';
@@ -325,16 +325,16 @@
       return '<li><a href="#/lead/' + l.id + '"><span class="c-name">' + esc(l.name) + '</span><span class="c-stage">' + stageTag(l) + '</span>'
         + '<span class="c-town">' + esc(town(l)) + '<span class="narrow-svc"> · ' + esc(l.service) + '</span></span><span class="c-svc">' + esc(l.service) + '</span>'
         + '<span class="c-budget">' + (l.budget ? money(l.budget) : '') + '</span><span class="c-phone">' + esc(l.phone) + '</span>'
-        + '<span class="c-last">' + (e ? '<span class="tag hot">' + esc(e.how) + ' · ' + date(e.at) + '</span>' : '<span class="tag">Came in ' + date(l.at) + '</span>') + '</span></a></li>';
+        + '<span class="c-last">' + (e ? '<span class="tag hot">' + esc(e.how) + ' · ' + date(e.at) + '</span>' : '<span class="tag">Came In ' + date(l.at) + '</span>') + '</span></a></li>';
     }).join('');
-    view.innerHTML = '<div class="filters"><input type="search" id="q" placeholder="Search name, street, phone" aria-label="Search leads" value="' + esc(F.q) + '">'
-      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: newest first</option><option value="stage">Sort: stage</option><option value="budget">Sort: budget</option><option value="name">Sort: name</option></select>'
+    view.innerHTML = '<div class="filters"><input type="search" id="q" placeholder="Search Name, Street, Phone" aria-label="Search leads" value="' + esc(F.q) + '">'
+      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: Newest First</option><option value="stage">Sort: Stage</option><option value="budget">Sort: Budget</option><option value="name">Sort: Name</option></select>'
       + '<div class="chip-rows">' + svcChips(searched)
-      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any stage <small>' + stagePool.length + '</small></button>'
+      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any Stage <small>' + stagePool.length + '</small></button>'
       + STAGES.map(function (s) { return '<button type="button" data-stagef="' + s.key + '" aria-pressed="' + (F.stage === s.key) + '">' + s.label + ' <small>' + stagePool.filter(function (l) { return l.status === s.key; }).length + '</small></button>'; }).join('')
       + '</div></div></div>'
       + '<p class="mono count">' + list.length + (list.length === 1 ? ' lead' : ' leads') + '</p>'
-      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Service</span><span class="c-stage">Stage</span><span class="c-budget">Budget</span><span class="c-phone">Phone</span><span class="c-last">Last contact</span></div><ul class="rows">' + rows + '</ul>' : '<p class="empty">No leads match.</p>');
+      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Service</span><span class="c-stage">Stage</span><span class="c-budget">Budget</span><span class="c-phone">Phone</span><span class="c-last">Last Contact</span></div><ul class="rows">' + rows + '</ul>' : '<p class="empty">No leads match.</p>');
     document.getElementById('sort').value = F.sort;
     if (keepFocus) { var qi = document.getElementById('q'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
     status.textContent = LEADS.length + ' leads';
@@ -345,26 +345,26 @@
     var l = byId(id);
     if (!l) { view.innerHTML = '<p class="empty">That lead is not here.</p>'; return; }
     var hist = l.log.slice().reverse().map(function (e) { return '<li><strong>' + esc(e.how) + '</strong> <span class="mono">' + date(e.at) + '</span><p>' + esc(e.what) + '</p></li>'; }).join('');
-    hist += '<li><strong>' + (l.manual ? 'Added by hand' : 'Estimate form') + '</strong> <span class="mono">' + date(l.at) + '</span><p>' + (l.message ? esc(l.message) : 'No message') + '</p></li>';
+    hist += '<li><strong>' + (l.manual ? 'Added by Hand' : 'Estimate Form') + '</strong> <span class="mono">' + date(l.at) + '</span><p>' + (l.message ? esc(l.message) : 'No message') + '</p></li>';
     view.innerHTML = '<a class="back mono" href="' + BACK + '">← ' + BACK_LABEL + '</a>'
       + '<h1 class="name">' + esc(l.name) + '</h1>'
       + '<div class="tags">' + stageTag(l) + '<span class="tag">' + esc(l.service) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + '</div>'
       + '<div class="actions"><a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a></div>'
       + '<div class="lead-cols"><div>'
-      + (l.message ? '<section><h2>What they asked for</h2><p class="quote" style="font-size:18px">' + esc(l.message) + '</p></section>' : '')
+      + (l.message ? '<section><h2>What They Asked For</h2><p class="quote" style="font-size:18px">' + esc(l.message) + '</p></section>' : '')
       + '<section><h2>History</h2><ul class="history">' + hist + '</ul></section>'
       + '<section><h2>Notes</h2><div>' + (l.notes.length ? l.notes.map(function (n) { return '<p style="margin-bottom:10px">' + esc(n.body) + ' <span class="mono">' + since(n.at) + '</span></p>'; }).join('') : '<p class="mono">No notes yet.</p>') + '</div>'
-      + '<div class="stack"><textarea id="note" placeholder="Add a note" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save note</button></div></section>'
+      + '<div class="stack"><textarea id="note" placeholder="Add a Note" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save Note</button></div></section>'
       + '</div><div>'
       + '<section><h2>Stage</h2>' + stageSelect(l) + '</section>'
-      + '<section><h2>Details</h2><dl><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Address</dt><dd>' + esc(l.address) + ', PA</dd><dt>Project type</dt><dd>' + esc(l.service) + '</dd><dt>Budget</dt><dd>' + (l.budget ? money(l.budget) : 'Not quoted yet') + '</dd><dt>Source</dt><dd>' + (l.manual ? 'Added by hand' : 'Website estimate form') + '</dd><dt>Came in</dt><dd>' + date(l.at) + '</dd></dl></section>'
+      + '<section><h2>Details</h2><dl><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Address</dt><dd>' + esc(l.address) + ', PA</dd><dt>Project Type</dt><dd>' + esc(l.service) + '</dd><dt>Budget</dt><dd>' + (l.budget ? money(l.budget) : 'Not quoted yet') + '</dd><dt>Source</dt><dd>' + (l.manual ? 'Added by hand' : 'Website estimate form') + '</dd><dt>Came in</dt><dd>' + date(l.at) + '</dd></dl></section>'
       + '</div></div>';
     status.textContent = '';
   }
 
   // ---------- Router ----------
-  var SCREENS = { '': 'New leads', board: 'Board', leads: 'All leads' };
-  var BACK = '#/', BACK_LABEL = 'New leads', current = null;
+  var SCREENS = { '': 'New Leads', board: 'Board', leads: 'All Leads' };
+  var BACK = '#/', BACK_LABEL = 'New Leads', current = null;
   function parse() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     if (p[0] === 'lead' && /^\d+$/.test(p[1] || '')) return { screen: 'lead', id: +p[1] };
@@ -411,7 +411,7 @@
     if (t.dataset.contacted) {
       var c = byId(+t.dataset.contacted), was = { status: c.status, log: c.log.slice() };
       c.status = 'contacted';
-      c.log.push({ how: 'Contacted', at: Date.now(), what: 'Marked contacted from New leads' });
+      c.log.push({ how: 'Contacted', at: Date.now(), what: 'Marked contacted from New Leads' });
       refresh();
       toast(c.name + ' moved to contacted.', function () { c.status = was.status; c.log = was.log; });
       return;
