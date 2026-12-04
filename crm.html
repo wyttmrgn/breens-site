@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Leads | Breen’s Landscaping &amp; Gardening</title>
+  <meta name="theme-color" content="#0e2a1f">
+  <link rel="icon" href="assets/blg-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/blg.css?v=24">
+  <style>
+    /* Lead CRM demo. Sample data only: nothing here reads or writes the real dashboard. */
+    html { overflow-x: hidden; }
+    body { margin: 0; background: var(--paper); min-height: 100vh; }
+    .crm-top { background: var(--evergreen); color: var(--white); }
+    .crm-top__inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+    .crm-top__logo { display: flex; align-items: center; justify-content: center; width: 52px; height: 44px; background: var(--white); border-radius: 10px; flex: none; }
+    .crm-top__logo img { width: 42px; height: auto; display: block; }
+    .crm-top__name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .crm-top__name b { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crm-top__name span { font-size: 13px; color: var(--muted-on-dark); }
+    .crm-top__right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .sample-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,.35); color: var(--white); white-space: nowrap; }
+    .sample-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-on-dark); }
+    .crm-top__user { width: 36px; height: 36px; border-radius: 50%; background: var(--evergreen-700); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+
+    .crm-main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+    .crm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .crm-head h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; }
+    .crm-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px; min-width: 0; }
+    .stat span { display: block; font-size: 13px; color: var(--muted); }
+    .stat b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .search { flex: 1 1 240px; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--white); padding: 0 18px; font: 500 15px var(--font-sans); color: var(--evergreen); }
+    .search:focus-visible, .seg button:focus-visible, .tab:focus-visible, .lead-head:focus-visible, .crm-select:focus-visible, .note-input:focus-visible, .plain-btn:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 2px; }
+    .seg { display: inline-flex; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 3px; }
+    .seg button { border: 0; background: none; font: 600 14px var(--font-sans); color: var(--muted); height: 36px; padding: 0 16px; border-radius: var(--radius-pill); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--evergreen); color: var(--white); }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs[hidden] { display: none; }
+    .tab { flex: none; border: 1px solid var(--line); background: var(--white); color: var(--evergreen); font: 500 14px var(--font-sans); height: 36px; padding: 0 14px; border-radius: var(--radius-pill); cursor: pointer; }
+    .tab b { font-weight: 600; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
+    .tab.on { background: var(--evergreen); color: var(--white); border-color: var(--evergreen); }
+    .tab.on b { color: var(--muted-on-dark); }
+    .count { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+
+    /* List view */
+    .leads { display: flex; flex-direction: column; gap: 8px; }
+    .lead { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); }
+    .lead-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 230px; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-md); }
+    .lead-who { min-width: 0; }
+    .lead-name { display: block; font-weight: 600; font-size: 16px; }
+    .lead-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lead-svc { font-size: 14px; min-width: 0; }
+    .lead-svc span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .lead-right { display: flex; align-items: center; gap: 12px; justify-self: end; }
+    .when { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--paper); border: 1px solid var(--line); color: var(--evergreen); }
+    .pill.new { background: var(--lime-soft); border-color: transparent; color: var(--lime-ink); }
+    .pill.won { background: var(--evergreen); border-color: var(--evergreen); color: var(--white); }
+    .pill.lost { background: transparent; color: var(--muted); }
+    .chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -4px 4px 0; transition: transform .2s; }
+    .lead.open .chev { transform: rotate(225deg); margin-top: 4px; }
+
+    .lead-body { border-top: 1px solid var(--line); padding: 18px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
+    .lead-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .lead-table td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .lead-table tr:last-child td { border-bottom: 0; }
+    .lead-table .k { color: var(--muted); width: 112px; padding-right: 12px; }
+    .lead-table a { color: var(--evergreen); }
+    .side h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .crm-row { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 18px; }
+    .crm-select { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 500 15px var(--font-sans); color: var(--evergreen); background: var(--white); }
+    .note { padding: 10px 12px; background: var(--paper); border-radius: 10px; margin-bottom: 8px; font-size: 14px; }
+    .note-meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .note-empty { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+    .note-input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 400 15px/1.4 var(--font-sans); color: var(--evergreen); resize: vertical; min-height: 64px; }
+    .plain-btn { margin-top: 8px; height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: 1.5px solid var(--evergreen); background: var(--white); color: var(--evergreen); font: 600 14px var(--font-sans); cursor: pointer; }
+    .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .quick a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--evergreen); color: var(--white); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .quick a.alt { background: var(--white); color: var(--evergreen); border: 1.5px solid var(--evergreen); }
+
+    /* Board view */
+    .board { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .col { background: rgba(14,42,31,.04); border-radius: var(--radius-md); padding: 10px; min-width: 0; }
+    .col h3 { margin: 4px 6px 10px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; }
+    .col h3 b { color: var(--muted); font-weight: 600; }
+    .bcard { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; display: block; }
+    .bcard b { display: block; font-size: 15px; font-weight: 600; }
+    .bcard span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .bcard em { display: block; font-style: normal; font-size: 13px; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .col-empty { font-size: 13px; color: var(--muted); margin: 6px; }
+
+    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+    .crm-foot { margin-top: 32px; font-size: 13px; color: var(--muted); }
+
+    /* Add lead sheet */
+    .sheet[hidden] { display: none; }
+    .sheet { position: fixed; inset: 0; z-index: 60; background: rgba(14,42,31,.45); display: grid; place-items: center; padding: 16px; }
+    .sheet__card { background: var(--white); border-radius: var(--radius-md); padding: 24px; width: 100%; max-width: 440px; box-shadow: var(--shadow-raised); }
+    .sheet__card h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
+    .sheet__card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .sheet label { display: block; font-size: 14px; font-weight: 500; margin: 12px 0 6px; }
+    .sheet input, .sheet select { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 400 15px var(--font-sans); color: var(--evergreen); background: var(--white); }
+    .sheet__actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lead-head { grid-template-columns: minmax(0, 1fr) auto; }
+      .lead-right { justify-self: end; }
+      .lead-svc { display: none; }
+      .lead-body { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .crm-top__inner { padding: 12px 16px; gap: 10px; }
+      .crm-top__name span, .crm-top__user { display: none; }
+      .crm-main { padding: 24px 16px 48px; }
+      .stat { padding: 14px; }
+      .stat b { font-size: 24px; }
+      .lead-head { padding: 14px; gap: 10px; }
+      .lead-right .when { display: none; }
+      .lead-body { padding: 14px; }
+      .lead-table .k { width: 84px; }
+      .toolbar .blg-btn { flex: 1 1 auto; }
+      .board { grid-template-columns: repeat(6, 78vw); }
+    }
+  </style>
+</head>
+<body class="blg-root">
+  <header class="crm-top">
+    <div class="crm-top__inner">
+      <span class="crm-top__logo"><img src="assets/blg-logo.png" alt="Breen’s Landscaping &amp; Gardening" width="58" height="48"></span>
+      <span class="crm-top__name"><b>Breen’s Landscaping</b><span>Lead tracker</span></span>
+      <div class="crm-top__right">
+        <span class="sample-tag" title="Every lead on this page is made up">Sample data</span>
+        <span class="crm-top__user" aria-hidden="true">RB</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="crm-main">
+    <div class="crm-head">
+      <div>
+        <h1>Your leads</h1>
+        <p>Every estimate request from your website, newest first.</p>
+      </div>
+    </div>
+
+    <section class="stats" aria-label="This month">
+      <div class="stat"><span>New this week</span><b id="st-new">0</b><small>From the estimate form</small></div>
+      <div class="stat"><span>Open leads</span><b id="st-open">0</b><small>Not yet won or lost</small></div>
+      <div class="stat"><span>Quotes out</span><b id="st-quotes">$0</b><small id="st-quotes-n">0 quotes</small></div>
+      <div class="stat"><span>Won this month</span><b id="st-won">$0</b><small id="st-won-n">0 jobs</small></div>
+    </section>
+
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Search name, street or service" aria-label="Search leads">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="v-list" aria-pressed="true">List</button>
+        <button type="button" id="v-board" aria-pressed="false">Board</button>
+      </div>
+      <button type="button" class="blg-btn blg-btn--primary blg-btn--sm" id="add-open">Add lead</button>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Stage"></div>
+    <p class="count" id="count"></p>
+    <div id="view"></div>
+
+    <p class="crm-foot">Sample data: every name, phone number and address here is made up. Changes you make reset when the page reloads.</p>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <form class="sheet__card" id="add-form">
+      <h2>Add a lead</h2>
+      <p>For calls and texts that didn’t come through the website.</p>
+      <label for="a-name">Name</label><input id="a-name" required autocomplete="off">
+      <label for="a-phone">Phone</label><input id="a-phone" type="tel" placeholder="(215) 555-0100" autocomplete="off">
+      <label for="a-addr">Property address</label><input id="a-addr" autocomplete="off">
+      <label for="a-svc">Service</label>
+      <select id="a-svc">
+        <option>Lawn mowing</option><option>Mulch</option><option>Bed edging and shrubs</option>
+        <option>Planting</option><option>Lighting</option><option>Seasonal cleanup</option><option>Not sure yet</option>
+      </select>
+      <div class="sheet__actions">
+        <button type="button" class="plain-btn" id="add-cancel" style="margin-top:0">Cancel</button>
+        <button type="submit" class="blg-btn blg-btn--dark blg-btn--sm">Save lead</button>
+      </div>
+    </form>
+  </div>
+
+<script>
+(function () {
+  // Same stages as the dashboard's contractor preset (morgan-web-co src/crm.js).
+  var STAGES = [
+    { key: 'new', label: 'New', type: 'open' },
+    { key: 'contacted', label: 'Contacted', type: 'open' },
+    { key: 'site_visit', label: 'Site visit', type: 'open' },
+    { key: 'quote_sent', label: 'Quote sent', type: 'open' },
+    { key: 'won', label: 'Won', type: 'won' },
+    { key: 'lost', label: 'Lost', type: 'lost' }
+  ];
+  var DAY = 864e5, NOW = Date.now();
+  function ago(d, h) { return NOW - d * DAY - (h || 0) * 36e5; }
+
+  // Made-up leads. Fields match the estimate form: name, phone, address, service, message.
+  var LEADS = [
+    { name: 'Dana Whitfield', phone: '(215) 555-0142', address: '41 Linden Ave, Bensalem', service: 'Seasonal cleanup', message: 'Leaves everywhere after the big oak dropped. Front and back, plus the gutters if you do those.', status: 'new', at: ago(0, 2) },
+    { name: 'Marcus Reyes', phone: '(267) 555-0187', address: '908 Bristol Pike, Bristol', service: 'Lighting', message: 'Want path lights up the front walk and something on the two maples before the holidays.', status: 'new', at: ago(0, 6) },
+    { name: 'Priya Natarajan', phone: '(215) 555-0119', address: '12 Fernwood Ct, Newtown Grant', service: 'Planting', message: 'Looking to replace three dead boxwoods by the porch. Open to ideas.', status: 'new', at: ago(1, 3) },
+    { name: 'Tom Kowalski', phone: '(215) 555-0163', address: '230 Hulmeville Rd, Langhorne', service: 'Seasonal cleanup', message: 'Fall cleanup and cut back the perennial beds.', status: 'contacted', at: ago(2, 1), notes: [['Called, left a voicemail. Try again Thursday.', 2]] },
+    { name: 'Alicia Brennan', phone: '(267) 555-0124', address: '77 Penn St, Morrisville', service: 'Mulch', message: 'Front beds need fresh mulch, brown not red. About 6 beds.', status: 'site_visit', budget: '', at: ago(3, 4), notes: [['Site visit Saturday 9am. Bring the measuring wheel.', 2]] },
+    { name: 'Kevin Ostrowski', phone: '(215) 555-0178', address: '1415 Byberry Rd, Philadelphia', service: 'Bed edging and shrubs', message: 'Shrubs are overgrown and covering the front windows. Need them shaped and beds re-edged.', status: 'quote_sent', budget: 1450, at: ago(5), notes: [['Quoted $1,450 for trim, edge and haul away.', 4]] },
+    { name: 'Rachel Ambrose', phone: '(215) 555-0131', address: '19 Ford Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing starting in spring. Corner lot, medium yard.', status: 'quote_sent', budget: 1800, at: ago(6), notes: [['Season price $1,800, April to October.', 5]] },
+    { name: 'Gina Castellano', phone: '(267) 555-0156', address: '3 Mill Creek Rd, Bristol', service: 'Mulch', message: 'Mulch and edging for front and side beds.', status: 'won', budget: 980, at: ago(9), notes: [['Booked for Tuesday. Black mulch, 7 yards.', 8], ['Done. Customer happy, sent before and after.', 3]] },
+    { name: 'Brian Leary', phone: '(215) 555-0109', address: '560 Woodbourne Rd, Langhorne', service: 'Lighting', message: 'Roofline lights for the holidays, same as the neighbors.', status: 'won', budget: 1250, at: ago(11), notes: [['Install set for Dec 6.', 9]] },
+    { name: 'Sofia Lindqvist', phone: '(267) 555-0193', address: '88 Station Ave, Bensalem', service: 'Planting', message: 'Small garden bed by the patio. Low maintenance plants please.', status: 'contacted', at: ago(4, 5), notes: [['Texted back, she wants a visit after the 15th.', 4]] },
+    { name: 'James Okafor', phone: '(215) 555-0147', address: '201 Pine St, Morrisville', service: 'Lawn mowing', message: 'Every other week mowing.', status: 'lost', budget: 900, at: ago(16), notes: [['Went with a cheaper quote. Follow up in spring.', 12]] },
+    { name: 'Heather Monroe', phone: '(215) 555-0171', address: '64 Sycamore Ln, Newtown Grant', service: 'Bed edging and shrubs', message: 'Re-edge all beds and trim the hedges along the driveway.', status: 'site_visit', at: ago(3), notes: [['Visit Friday 2pm.', 2]] },
+    { name: 'Luis Ortega', phone: '(267) 555-0115', address: '1120 Street Rd, Bensalem', service: 'Seasonal cleanup', message: '', status: 'won', budget: 640, at: ago(13), notes: [['Called in, not from the website.', 13]], manual: true },
+    { name: 'Nora Feeney', phone: '(215) 555-0138', address: '15 Radcliffe St, Bristol', service: 'Not sure yet', message: 'Just bought the house, yard is a mess. Would love someone to come look and tell me what it needs.', status: 'new', at: ago(1, 8) }
+  ];
+  LEADS.forEach(function (l, i) {
+    l.id = i + 1;
+    l.notes = (l.notes || []).map(function (n) { return { body: n[0], at: ago(n[1]) }; });
+  });
+
+  var TAB = 'all', VIEW = 'list', OPEN = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function stage(l) { return STAGES.filter(function (s) { return s.key === l.status; })[0] || STAGES[0]; }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function town(l) { return l.address.split(', ').pop(); }
+  function street(l) { return l.address.split(', ')[0]; }
+  function when(t) {
+    var d = Math.floor((NOW - t) / DAY);
+    if (d < 1) { var h = Math.max(1, Math.round((NOW - t) / 36e5)); return h + 'h ago'; }
+    if (d === 1) return 'Yesterday';
+    if (d < 7) return d + ' days ago';
+    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  function pill(l) { var s = stage(l); return '<span class="pill ' + (s.key === 'new' ? 'new' : s.type) + '">' + esc(s.label) + '</span>'; }
+
+  function filtered() {
+    var q = $('search').value.trim().toLowerCase();
+    return LEADS.filter(function (l) {
+      return !q || (l.name + ' ' + l.address + ' ' + l.service + ' ' + l.message + ' ' + l.phone).toLowerCase().indexOf(q) !== -1;
+    }).sort(function (a, b) { return b.at - a.at; });
+  }
+
+  function stats() {
+    var weekNew = LEADS.filter(function (l) { return NOW - l.at < 7 * DAY && l.status === 'new'; }).length;
+    var open = LEADS.filter(function (l) { return stage(l).type === 'open'; }).length;
+    var quotes = LEADS.filter(function (l) { return l.status === 'quote_sent' && l.budget; });
+    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; });
+    var sum = function (a) { return a.reduce(function (t, l) { return t + Number(l.budget); }, 0); };
+    $('st-new').textContent = weekNew;
+    $('st-open').textContent = open;
+    $('st-quotes').textContent = money(sum(quotes));
+    $('st-quotes-n').textContent = quotes.length + (quotes.length === 1 ? ' quote' : ' quotes') + ' waiting';
+    $('st-won').textContent = money(sum(won));
+    $('st-won-n').textContent = won.length + (won.length === 1 ? ' job' : ' jobs') + ' booked';
+  }
+
+  function tabs(list) {
+    var defs = [{ id: 'all', label: 'All', n: list.length }].concat(STAGES.map(function (s) {
+      return { id: s.key, label: s.label, n: list.filter(function (l) { return l.status === s.key; }).length };
+    }));
+    $('tabs').hidden = VIEW === 'board';
+    $('tabs').innerHTML = defs.map(function (t) {
+      return '<button type="button" role="tab" class="tab' + (t.id === TAB ? ' on' : '') + '" aria-selected="' + (t.id === TAB) + '" data-tab="' + t.id + '">' + esc(t.label) + '<b>' + t.n + '</b></button>';
+    }).join('');
+  }
+
+  function notes(l) {
+    if (!l.notes.length) return '<p class="note-empty">No notes yet.</p>';
+    return l.notes.slice().sort(function (a, b) { return b.at - a.at; }).map(function (n) {
+      return '<div class="note"><div class="note-meta">Ryan · ' + when(n.at) + '</div>' + esc(n.body) + '</div>';
+    }).join('');
+  }
+
+  function body(l) {
+    var tel = l.phone.replace(/[^0-9]/g, '');
+    var rows = [
+      ['Phone', '<a href="tel:+1' + tel + '">' + esc(l.phone) + '</a>'],
+      ['Address', esc(l.address) + ', PA'],
+      ['Project type', esc(l.service)],
+      ['Budget', l.budget ? money(l.budget) : '<span style="color:var(--muted)">Not quoted yet</span>'],
+      ['Message', l.message ? esc(l.message) : '<span style="color:var(--muted)">No message</span>'],
+      ['Source', l.manual ? 'Added by hand' : 'Website estimate form']
+    ];
+    var opts = STAGES.map(function (s) { return '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
+    return '<div class="lead-body" id="body-' + l.id + '">'
+      + '<div><table class="lead-table">' + rows.map(function (r) { return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'
+      + '<div class="quick"><a href="tel:+1' + tel + '" data-demo>Call</a><a class="alt" href="sms:+1' + tel + '" data-demo>Text</a></div></div>'
+      + '<div class="side"><label class="crm-row">Status <select class="crm-select" data-status="' + l.id + '">' + opts + '</select></label>'
+      + '<h4>Notes</h4><div>' + notes(l) + '</div>'
+      + '<textarea class="note-input" data-note="' + l.id + '" rows="2" placeholder="Add a note" aria-label="Add a note"></textarea>'
+      + '<button type="button" class="plain-btn" data-add-note="' + l.id + '">Add note</button></div>'
+      + '</div>';
+  }
+
+  function listView(list) {
+    var shown = TAB === 'all' ? list : list.filter(function (l) { return l.status === TAB; });
+    $('count').textContent = shown.length + (shown.length === 1 ? ' lead' : ' leads');
+    if (!shown.length) return '<p class="empty">No leads here yet.</p>';
+    return '<div class="leads">' + shown.map(function (l) {
+      var open = !!OPEN[l.id];
+      return '<div class="lead' + (open ? ' open' : '') + '">'
+        + '<button type="button" class="lead-head" data-open="' + l.id + '" aria-expanded="' + open + '" aria-controls="body-' + l.id + '">'
+        + '<span class="lead-who"><span class="lead-name">' + esc(l.name) + '</span><span class="lead-sub">' + esc(town(l)) + ' · ' + esc(l.phone) + '</span></span>'
+        + '<span class="lead-svc">' + esc(l.service) + '<span>' + esc(street(l)) + '</span></span>'
+        + '<span class="lead-right"><span class="when">' + when(l.at) + '</span>' + pill(l) + '<span class="chev" aria-hidden="true"></span></span>'
+        + '</button>' + (open ? body(l) : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function boardView(list) {
+    $('count').textContent = list.length + (list.length === 1 ? ' lead' : ' leads') + ' across ' + STAGES.length + ' stages';
+    return '<div class="board">' + STAGES.map(function (s) {
+      var items = list.filter(function (l) { return l.status === s.key; });
+      return '<section class="col" aria-label="' + esc(s.label) + '"><h3>' + esc(s.label) + '<b>' + items.length + '</b></h3>'
+        + (items.length ? items.map(function (l) {
+          return '<button type="button" class="bcard" data-jump="' + l.id + '"><b>' + esc(l.name) + '</b><span>' + esc(l.service) + ' · ' + esc(town(l)) + '</span>'
+            + (l.budget ? '<em>' + money(l.budget) + '</em>' : '<span>' + when(l.at) + '</span>') + '</button>';
+        }).join('') : '<p class="col-empty">Nothing here</p>')
+        + '</section>';
+    }).join('') + '</div>';
+  }
+
+  function render() {
+    var list = filtered();
+    stats();
+    tabs(list);
+    $('view').innerHTML = VIEW === 'list' ? listView(list) : boardView(list);
+  }
+
+  function setView(v) {
+    VIEW = v;
+    $('v-list').setAttribute('aria-pressed', v === 'list');
+    $('v-board').setAttribute('aria-pressed', v === 'board');
+    render();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab],[data-open],[data-jump],[data-add-note],[data-demo]');
+    if (!t) return;
+    if (t.hasAttribute('data-demo')) { e.preventDefault(); t.textContent = 'Sample number'; return; }
+    if (t.dataset.tab) { TAB = t.dataset.tab; render(); return; }
+    if (t.dataset.open) { var id = +t.dataset.open; OPEN[id] = !OPEN[id]; render(); return; }
+    if (t.dataset.jump) { var j = +t.dataset.jump; OPEN = {}; OPEN[j] = true; TAB = 'all'; setView('list'); var el = document.querySelector('[data-open="' + j + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } return; }
+    if (t.dataset.addNote) {
+      var n = +t.dataset.addNote, box = document.querySelector('[data-note="' + n + '"]');
+      var txt = box.value.trim(); if (!txt) { box.focus(); return; }
+      LEADS.filter(function (l) { return l.id === n; })[0].notes.push({ body: txt, at: Date.now() });
+      render();
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var s = e.target.closest('[data-status]'); if (!s) return;
+    LEADS.filter(function (l) { return l.id === +s.dataset.status; })[0].status = s.value;
+    render();
+    var again = document.querySelector('[data-status="' + s.dataset.status + '"]'); if (again) again.focus();
+  });
+  $('search').addEventListener('input', render);
+  $('v-list').addEventListener('click', function () { setView('list'); });
+  $('v-board').addEventListener('click', function () { setView('board'); });
+
+  var sheet = $('sheet');
+  function closeSheet() { sheet.hidden = true; $('add-open').focus(); }
+  $('add-open').addEventListener('click', function () { sheet.hidden = false; $('a-name').focus(); });
+  $('add-cancel').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  $('add-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var addr = $('a-addr').value.trim() || 'No address, Bensalem';
+    if (addr.indexOf(',') === -1) addr += ', Bensalem';
+    LEADS.push({ id: LEADS.length + 1, name: $('a-name').value.trim(), phone: $('a-phone').value.trim() || '(215) 555-0100', address: addr, service: $('a-svc').value, message: '', status: 'new', at: Date.now(), notes: [], manual: true });
+    this.reset(); sheet.hidden = true; TAB = 'all'; setView('list');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
