@@ -2,394 +2,469 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Leads | Breen’s Landscaping &amp; Gardening</title>
   <meta name="theme-color" content="#0e2a1f">
+  <title>Today · Leads · Breen’s</title>
   <link rel="icon" href="assets/blg-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/blg.css?v=24">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Lead CRM demo. Sample data only: nothing here reads or writes the real dashboard. */
-    html { overflow-x: hidden; }
-    body { margin: 0; background: var(--paper); min-height: 100vh; }
-    .crm-top { background: var(--evergreen); color: var(--white); }
-    .crm-top__inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
-    .crm-top__logo { display: flex; align-items: center; justify-content: center; width: 52px; height: 44px; background: var(--white); border-radius: 10px; flex: none; }
-    .crm-top__logo img { width: 42px; height: auto; display: block; }
-    .crm-top__name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
-    .crm-top__name b { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .crm-top__name span { font-size: 13px; color: var(--muted-on-dark); }
-    .crm-top__right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-    .sample-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,.35); color: var(--white); white-space: nowrap; }
-    .sample-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-on-dark); }
-    .crm-top__user { width: 36px; height: 36px; border-radius: 50%; background: var(--evergreen-700); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
-
-    .crm-main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
-    .crm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .crm-head h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; }
-    .crm-head p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
-
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
-    .stat { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px; min-width: 0; }
-    .stat span { display: block; font-size: 13px; color: var(--muted); }
-    .stat b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .stat small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .search { flex: 1 1 240px; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--white); padding: 0 18px; font: 500 15px var(--font-sans); color: var(--evergreen); }
-    .search:focus-visible, .seg button:focus-visible, .tab:focus-visible, .lead-head:focus-visible, .crm-select:focus-visible, .note-input:focus-visible, .plain-btn:focus-visible { outline: 2px solid var(--evergreen); outline-offset: 2px; }
-    .seg { display: inline-flex; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 3px; }
-    .seg button { border: 0; background: none; font: 600 14px var(--font-sans); color: var(--muted); height: 36px; padding: 0 16px; border-radius: var(--radius-pill); cursor: pointer; }
-    .seg button[aria-pressed="true"] { background: var(--evergreen); color: var(--white); }
-
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tabs[hidden] { display: none; }
-    .tab { flex: none; border: 1px solid var(--line); background: var(--white); color: var(--evergreen); font: 500 14px var(--font-sans); height: 36px; padding: 0 14px; border-radius: var(--radius-pill); cursor: pointer; }
-    .tab b { font-weight: 600; color: var(--muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
-    .tab.on { background: var(--evergreen); color: var(--white); border-color: var(--evergreen); }
-    .tab.on b { color: var(--muted-on-dark); }
-    .count { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
-
-    /* List view */
-    .leads { display: flex; flex-direction: column; gap: 8px; }
-    .lead { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); }
-    .lead-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 230px; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-md); }
-    .lead-who { min-width: 0; }
-    .lead-name { display: block; font-weight: 600; font-size: 16px; }
-    .lead-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lead-svc { font-size: 14px; min-width: 0; }
-    .lead-svc span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-    .lead-right { display: flex; align-items: center; gap: 12px; justify-self: end; }
-    .when { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--paper); border: 1px solid var(--line); color: var(--evergreen); }
-    .pill.new { background: var(--lime-soft); border-color: transparent; color: var(--lime-ink); }
-    .pill.won { background: var(--evergreen); border-color: var(--evergreen); color: var(--white); }
-    .pill.lost { background: transparent; color: var(--muted); }
-    .chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -4px 4px 0; transition: transform .2s; }
-    .lead.open .chev { transform: rotate(225deg); margin-top: 4px; }
-
-    .lead-body { border-top: 1px solid var(--line); padding: 18px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
-    .lead-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .lead-table td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .lead-table tr:last-child td { border-bottom: 0; }
-    .lead-table .k { color: var(--muted); width: 112px; padding-right: 12px; }
-    .lead-table a { color: var(--evergreen); }
-    .side h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .crm-row { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 18px; }
-    .crm-select { flex: 1; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 500 15px var(--font-sans); color: var(--evergreen); background: var(--white); }
-    .note { padding: 10px 12px; background: var(--paper); border-radius: 10px; margin-bottom: 8px; font-size: 14px; }
-    .note-meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-    .note-empty { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
-    .note-input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 400 15px/1.4 var(--font-sans); color: var(--evergreen); resize: vertical; min-height: 64px; }
-    .plain-btn { margin-top: 8px; height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: 1.5px solid var(--evergreen); background: var(--white); color: var(--evergreen); font: 600 14px var(--font-sans); cursor: pointer; }
-    .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-    .quick a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--evergreen); color: var(--white); font-size: 14px; font-weight: 600; text-decoration: none; }
-    .quick a.alt { background: var(--white); color: var(--evergreen); border: 1.5px solid var(--evergreen); }
-
-    /* Board view */
-    .board { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
-    .col { background: rgba(14,42,31,.04); border-radius: var(--radius-md); padding: 10px; min-width: 0; }
-    .col h3 { margin: 4px 6px 10px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; }
-    .col h3 b { color: var(--muted); font-weight: 600; }
-    .bcard { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 8px; cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; display: block; }
-    .bcard b { display: block; font-size: 15px; font-weight: 600; }
-    .bcard span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .bcard em { display: block; font-style: normal; font-size: 13px; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; }
-    .col-empty { font-size: 13px; color: var(--muted); margin: 6px; }
-
-    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
-    .crm-foot { margin-top: 32px; font-size: 13px; color: var(--muted); }
-
-    /* Add lead sheet */
-    .sheet[hidden] { display: none; }
-    .sheet { position: fixed; inset: 0; z-index: 60; background: rgba(14,42,31,.45); display: grid; place-items: center; padding: 16px; }
-    .sheet__card { background: var(--white); border-radius: var(--radius-md); padding: 24px; width: 100%; max-width: 440px; box-shadow: var(--shadow-raised); }
-    .sheet__card h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
-    .sheet__card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-    .sheet label { display: block; font-size: 14px; font-weight: 500; margin: 12px 0 6px; }
-    .sheet input, .sheet select { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 400 15px var(--font-sans); color: var(--evergreen); background: var(--white); }
-    .sheet__actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-
-    @media (max-width: 860px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .lead-head { grid-template-columns: minmax(0, 1fr) auto; }
-      .lead-right { justify-self: end; }
-      .lead-svc { display: none; }
-      .lead-body { grid-template-columns: minmax(0, 1fr); }
+    /* Breen's lead tracker demo. Same screens as the Morgan Web Co leads app, in Breen's colours.
+       Sample data only: nothing here reads or writes the real dashboard. */
+    :root {
+      --ink: #0e2a1f; --panel: #133629; --raise: #1d4433; --line: #2b5442;
+      --paper: #f4f7ee; --lime: #c6f432; --muted: #a9b8af; --warn: #ffb4a2;
+      --head: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      color-scheme: dark;
     }
-    @media (max-width: 520px) {
-      .crm-top__inner { padding: 12px 16px; gap: 10px; }
-      .crm-top__name span, .crm-top__user { display: none; }
-      .crm-main { padding: 24px 16px 48px; }
-      .stat { padding: 14px; }
-      .stat b { font-size: 24px; }
-      .lead-head { padding: 14px; gap: 10px; }
-      .lead-right .when { display: none; }
-      .lead-body { padding: 14px; }
-      .lead-table .k { width: 84px; }
-      .toolbar .blg-btn { flex: 1 1 auto; }
-      .board { grid-template-columns: repeat(6, 78vw); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: hidden; }
+    body { background: var(--ink); color: var(--paper); font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; padding-bottom: calc(40px + env(safe-area-inset-bottom)); min-height: 100vh; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .mono { font: 500 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--muted); }
+
+    .top, #nav, main { max-width: 760px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .brand img { width: 44px; height: 36px; object-fit: contain; background: var(--paper); border-radius: 8px; padding: 3px 4px; flex: none; }
+    .brand b { font: 800 26px/1 var(--head); letter-spacing: -.02em; }
+    .brand b span { color: var(--lime); }
+    .top-right { display: flex; align-items: center; gap: 10px; text-align: right; }
+    .sample { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); padding: 5px 7px; white-space: nowrap; }
+
+    #nav { display: flex; gap: 4px; padding-bottom: 14px; }
+    #nav a { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; font: 600 14px var(--body); text-decoration: none; }
+    #nav a[aria-current="page"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+
+    button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--paper); font: 600 14px var(--body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    button[aria-pressed="true"], .btn.primary, button.primary { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    input[type="search"], select, textarea, input[type="text"] { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; background: var(--panel); color: var(--paper); border: 1px solid var(--line); font: 400 16px var(--body); }
+    textarea { padding: 10px 12px; resize: vertical; min-height: 80px; }
+
+    h1.day { font: 800 clamp(34px, 7vw, 52px)/1 var(--head); letter-spacing: -.03em; margin: 8px 0 4px; }
+    h1.name { font: 800 clamp(30px, 6vw, 44px)/1.05 var(--head); letter-spacing: -.02em; margin-top: 6px; overflow-wrap: anywhere; }
+    h2 { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; }
+    h3 { font: 600 15px var(--body); margin: 16px 0 8px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 0; }
+
+    .meters { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .meters li { display: flex; gap: 8px; align-items: baseline; padding: 4px 10px; border: 1px solid var(--line); font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .meters strong { color: var(--paper); font-weight: 500; }
+    .meters li.used { border-color: var(--lime); }
+
+    .cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+    .card-name { font-weight: 700; font-size: 17px; text-decoration: none; display: inline-block; }
+    .card-name:hover { text-decoration: underline; }
+    .sub { color: var(--muted); font-size: 15px; }
+    .card > .mono { margin-top: 6px; }
+    .quote { margin-top: 10px; border-left: 3px solid var(--lime); padding-left: 10px; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .actions .btn, .actions button { min-height: 48px; padding: 0 20px; font-size: 15px; }
+    .card select { margin-top: 12px; min-height: 40px; font-size: 15px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { padding: 2px 6px; border: 1px solid var(--line); font: 500 11px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .tag.hot { border-color: var(--lime); color: var(--lime); }
+    .tag.warn { border-color: var(--warn); color: var(--warn); }
+
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .chip-rows { display: grid; gap: 8px; min-width: 0; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding: 3px; margin: -3px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { flex: none; min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .chips small { font: 500 11px var(--mono); opacity: .65; }
+    .count { padding: 12px 0 4px; }
+
+    /* Leads list: stacked rows on a phone, a table on a PC */
+    .rows { list-style: none; }
+    .rows a { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .thead { display: none; }
+    .c-name { flex: 1 1 0; min-width: 0; font-weight: 600; }
+    .c-stage { flex: none; }
+    .c-town { flex-basis: 100%; color: var(--muted); font-size: 14px; }
+    .c-svc, .c-budget, .c-phone { display: none; }
+    .c-last { margin-top: 6px; }
+    .rows a > span:empty { display: none; }
+
+    /* Board: one column at a time on a phone */
+    .board-tabs { padding: 10px 0; }
+    .column { display: none; min-width: 0; }
+    .column.chosen { display: block; }
+    .column h2 { margin-top: 12px; }
+
+    /* Lead page */
+    .back { display: inline-block; padding: 6px 0; text-decoration: none; }
+    section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    dl { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px 14px; font-size: 15px; }
+    dt { color: var(--muted); }
+    dd { overflow-wrap: anywhere; }
+    .history { list-style: none; display: grid; gap: 12px; }
+    .history strong { font-weight: 600; }
+    .history p { color: var(--muted); font-size: 14px; }
+    .stack { display: grid; gap: 10px; margin-top: 12px; }
+    .stack > button { justify-self: start; min-height: 48px; padding: 0 24px; }
+    .lead-cols { display: block; }
+
+    .empty { padding: 32px 0; color: var(--muted); }
+    .foot { padding: 28px 0 0; }
+
+    #toast { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; background: var(--paper); color: var(--ink); font-size: 14px; }
+    #toast[hidden] { display: none; }
+    #toast button { flex: none; color: var(--ink); border-color: var(--ink); }
+
+    @media (max-width: 420px) {
+      .brand b { font-size: 22px; }
+      .top-right .mono { display: none; }
+      #nav a { font-size: 13px; }
+    }
+
+    @media (min-width: 960px) {
+      .top, #nav, main { max-width: 1840px; padding-left: 32px; padding-right: 32px; }
+      .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+      .brand { grid-column: 2; }
+      .top-right { grid-column: 3; justify-self: end; }
+      #nav { justify-content: center; }
+      #nav a { flex: none; padding: 0 28px; }
+
+      .meters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+      .meters li { flex-direction: column; gap: 4px; padding: 12px 14px; }
+      .meters strong { font: 800 30px/1 var(--head); letter-spacing: -.02em; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+      .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 24px; align-items: start; }
+
+      .filters { grid-template-columns: minmax(0, 1fr) 260px; }
+      .chip-rows { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+      .board-filters .chip-rows { grid-column: 1; }
+      .board-tabs { display: none; }
+      .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 10px; overflow-x: auto; padding-top: 12px; }
+      .column, .column.chosen { display: flex; flex-direction: column; max-height: calc(100vh - 240px); min-height: 360px; }
+      .column .cards { grid-template-columns: minmax(0, 1fr); overflow-y: auto; flex: 1; }
+      .column .card-name { font-size: 16px; }
+
+      .thead, .rows a { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1.3fr) 130px 100px 150px minmax(0, 1.8fr); column-gap: 14px; align-items: center; padding: 11px 8px; }
+      .thead { position: sticky; top: 0; background: var(--ink); border-bottom: 1px solid var(--line); text-transform: uppercase; z-index: 1; }
+      .rows a:hover { background: var(--panel); }
+      .thead > span, .rows a > span { grid-row: 1; margin: 0; min-width: 0; display: block; }
+      .c-name { grid-column: 1; font-size: 17px; }
+      .c-town { grid-column: 2; font-size: 15px; }
+      .c-svc { grid-column: 3; color: var(--muted); font-size: 15px; }
+      .c-stage { grid-column: 4; }
+      .c-budget { grid-column: 5; font: 500 13px var(--mono); }
+      .c-phone { grid-column: 6; font: 500 13px var(--mono); color: var(--muted); }
+      .c-last { grid-column: 7; }
+      .narrow-svc { display: none; }
+      .thead > span { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); }
+
+      .lead-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 48px; align-items: start; }
     }
   </style>
 </head>
-<body class="blg-root">
-  <header class="crm-top">
-    <div class="crm-top__inner">
-      <span class="crm-top__logo"><img src="assets/blg-logo.png" alt="Breen’s Landscaping &amp; Gardening" width="58" height="48"></span>
-      <span class="crm-top__name"><b>Breen’s Landscaping</b><span>Lead tracker</span></span>
-      <div class="crm-top__right">
-        <span class="sample-tag" title="Every lead on this page is made up">Sample data</span>
-        <span class="crm-top__user" aria-hidden="true">RB</span>
-      </div>
-    </div>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><img src="assets/blg-logo.png" alt="Breen’s Landscaping &amp; Gardening" width="58" height="48"><b>Leads<span>.</span></b></a>
+    <div class="top-right"><p id="status" class="mono"></p><span class="sample" title="Every name, number and address here is made up">Sample data</span></div>
   </header>
-
-  <main class="crm-main">
-    <div class="crm-head">
-      <div>
-        <h1>Your leads</h1>
-        <p>Every estimate request from your website, newest first.</p>
-      </div>
-    </div>
-
-    <section class="stats" aria-label="This month">
-      <div class="stat"><span>New this week</span><b id="st-new">0</b><small>From the estimate form</small></div>
-      <div class="stat"><span>Open leads</span><b id="st-open">0</b><small>Not yet won or lost</small></div>
-      <div class="stat"><span>Quotes out</span><b id="st-quotes">$0</b><small id="st-quotes-n">0 quotes</small></div>
-      <div class="stat"><span>Won this month</span><b id="st-won">$0</b><small id="st-won-n">0 jobs</small></div>
-    </section>
-
-    <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="Search name, street or service" aria-label="Search leads">
-      <div class="seg" role="group" aria-label="View">
-        <button type="button" id="v-list" aria-pressed="true">List</button>
-        <button type="button" id="v-board" aria-pressed="false">Board</button>
-      </div>
-      <button type="button" class="blg-btn blg-btn--primary blg-btn--sm" id="add-open">Add lead</button>
-    </div>
-
-    <div class="tabs" id="tabs" role="tablist" aria-label="Stage"></div>
-    <p class="count" id="count"></p>
-    <div id="view"></div>
-
-    <p class="crm-foot">Sample data: every name, phone number and address here is made up. Changes you make reset when the page reloads.</p>
-  </main>
-
-  <div class="sheet" id="sheet" hidden>
-    <form class="sheet__card" id="add-form">
-      <h2>Add a lead</h2>
-      <p>For calls and texts that didn’t come through the website.</p>
-      <label for="a-name">Name</label><input id="a-name" required autocomplete="off">
-      <label for="a-phone">Phone</label><input id="a-phone" type="tel" placeholder="(215) 555-0100" autocomplete="off">
-      <label for="a-addr">Property address</label><input id="a-addr" autocomplete="off">
-      <label for="a-svc">Service</label>
-      <select id="a-svc">
-        <option>Lawn mowing</option><option>Mulch</option><option>Bed edging and shrubs</option>
-        <option>Planting</option><option>Lighting</option><option>Seasonal cleanup</option><option>Not sure yet</option>
-      </select>
-      <div class="sheet__actions">
-        <button type="button" class="plain-btn" id="add-cancel" style="margin-top:0">Cancel</button>
-        <button type="submit" class="blg-btn blg-btn--dark blg-btn--sm">Save lead</button>
-      </div>
-    </form>
-  </div>
+  <nav id="nav" aria-label="Screens">
+    <a href="#/" data-screen="">Today</a>
+    <a href="#/board" data-screen="board">Board</a>
+    <a href="#/leads" data-screen="leads">Leads</a>
+  </nav>
+  <main id="view"></main>
+  <main><p class="mono foot">Sample data: every name, phone number and address here is made up. Changes reset when the page reloads.</p></main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function () {
-  // Same stages as the dashboard's contractor preset (morgan-web-co src/crm.js).
   var STAGES = [
-    { key: 'new', label: 'New', type: 'open' },
-    { key: 'contacted', label: 'Contacted', type: 'open' },
-    { key: 'site_visit', label: 'Site visit', type: 'open' },
-    { key: 'quote_sent', label: 'Quote sent', type: 'open' },
-    { key: 'won', label: 'Won', type: 'won' },
-    { key: 'lost', label: 'Lost', type: 'lost' }
+    { key: 'new', label: 'New' }, { key: 'contacted', label: 'Contacted' }, { key: 'site_visit', label: 'Site visit' },
+    { key: 'quote_sent', label: 'Quote sent' }, { key: 'won', label: 'Won' }, { key: 'lost', label: 'Lost' }
   ];
+  var SERVICES = ['Lawn mowing', 'Mulch', 'Bed edging and shrubs', 'Planting', 'Lighting', 'Seasonal cleanup'];
   var DAY = 864e5, NOW = Date.now();
   function ago(d, h) { return NOW - d * DAY - (h || 0) * 36e5; }
 
-  // Made-up leads. Fields match the estimate form: name, phone, address, service, message.
+  // Made-up leads. Fields match the estimate form (name, phone, address, service, message) plus the dashboard's budget.
+  // log: [how, days ago, what happened]. next: what Ryan does next and when it is due (days from now, negative = late).
   var LEADS = [
     { name: 'Dana Whitfield', phone: '(215) 555-0142', address: '41 Linden Ave, Bensalem', service: 'Seasonal cleanup', message: 'Leaves everywhere after the big oak dropped. Front and back, plus the gutters if you do those.', status: 'new', at: ago(0, 2) },
-    { name: 'Marcus Reyes', phone: '(267) 555-0187', address: '908 Bristol Pike, Bristol', service: 'Lighting', message: 'Want path lights up the front walk and something on the two maples before the holidays.', status: 'new', at: ago(0, 6) },
-    { name: 'Priya Natarajan', phone: '(215) 555-0119', address: '12 Fernwood Ct, Newtown Grant', service: 'Planting', message: 'Looking to replace three dead boxwoods by the porch. Open to ideas.', status: 'new', at: ago(1, 3) },
-    { name: 'Tom Kowalski', phone: '(215) 555-0163', address: '230 Hulmeville Rd, Langhorne', service: 'Seasonal cleanup', message: 'Fall cleanup and cut back the perennial beds.', status: 'contacted', at: ago(2, 1), notes: [['Called, left a voicemail. Try again Thursday.', 2]] },
-    { name: 'Alicia Brennan', phone: '(267) 555-0124', address: '77 Penn St, Morrisville', service: 'Mulch', message: 'Front beds need fresh mulch, brown not red. About 6 beds.', status: 'site_visit', budget: '', at: ago(3, 4), notes: [['Site visit Saturday 9am. Bring the measuring wheel.', 2]] },
-    { name: 'Kevin Ostrowski', phone: '(215) 555-0178', address: '1415 Byberry Rd, Philadelphia', service: 'Bed edging and shrubs', message: 'Shrubs are overgrown and covering the front windows. Need them shaped and beds re-edged.', status: 'quote_sent', budget: 1450, at: ago(5), notes: [['Quoted $1,450 for trim, edge and haul away.', 4]] },
-    { name: 'Rachel Ambrose', phone: '(215) 555-0131', address: '19 Ford Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing starting in spring. Corner lot, medium yard.', status: 'quote_sent', budget: 1800, at: ago(6), notes: [['Season price $1,800, April to October.', 5]] },
-    { name: 'Gina Castellano', phone: '(267) 555-0156', address: '3 Mill Creek Rd, Bristol', service: 'Mulch', message: 'Mulch and edging for front and side beds.', status: 'won', budget: 980, at: ago(9), notes: [['Booked for Tuesday. Black mulch, 7 yards.', 8], ['Done. Customer happy, sent before and after.', 3]] },
-    { name: 'Brian Leary', phone: '(215) 555-0109', address: '560 Woodbourne Rd, Langhorne', service: 'Lighting', message: 'Roofline lights for the holidays, same as the neighbors.', status: 'won', budget: 1250, at: ago(11), notes: [['Install set for Dec 6.', 9]] },
-    { name: 'Sofia Lindqvist', phone: '(267) 555-0193', address: '88 Station Ave, Bensalem', service: 'Planting', message: 'Small garden bed by the patio. Low maintenance plants please.', status: 'contacted', at: ago(4, 5), notes: [['Texted back, she wants a visit after the 15th.', 4]] },
-    { name: 'James Okafor', phone: '(215) 555-0147', address: '201 Pine St, Morrisville', service: 'Lawn mowing', message: 'Every other week mowing.', status: 'lost', budget: 900, at: ago(16), notes: [['Went with a cheaper quote. Follow up in spring.', 12]] },
-    { name: 'Heather Monroe', phone: '(215) 555-0171', address: '64 Sycamore Ln, Newtown Grant', service: 'Bed edging and shrubs', message: 'Re-edge all beds and trim the hedges along the driveway.', status: 'site_visit', at: ago(3), notes: [['Visit Friday 2pm.', 2]] },
-    { name: 'Luis Ortega', phone: '(267) 555-0115', address: '1120 Street Rd, Bensalem', service: 'Seasonal cleanup', message: '', status: 'won', budget: 640, at: ago(13), notes: [['Called in, not from the website.', 13]], manual: true },
-    { name: 'Nora Feeney', phone: '(215) 555-0138', address: '15 Radcliffe St, Bristol', service: 'Not sure yet', message: 'Just bought the house, yard is a mess. Would love someone to come look and tell me what it needs.', status: 'new', at: ago(1, 8) }
+    { name: 'Marcus Reyes', phone: '(267) 555-0187', address: '908 Bristol Pike, Bristol', service: 'Lighting', message: 'Want path lights up the front walk and something on the two maples before the holidays.', status: 'new', at: ago(0, 6), text: true },
+    { name: 'Priya Natarajan', phone: '(215) 555-0119', address: '12 Fernwood Ct, Newtown Grant', service: 'Planting', message: 'Looking to replace three dead boxwoods by the porch. Open to ideas.', status: 'new', at: ago(1, 3), text: true },
+    { name: 'Nora Feeney', phone: '(215) 555-0138', address: '15 Radcliffe St, Bristol', service: 'Seasonal cleanup', message: 'Just bought the house, yard is a mess. Would love someone to come look and tell me what it needs.', status: 'new', at: ago(1, 8) },
+    { name: 'Owen Gallagher', phone: '(267) 555-0102', address: '47 Durham Rd, Langhorne', service: 'Lighting', message: 'Roofline lights, about 120 feet. Need them up by the 15th.', status: 'new', at: ago(0, 1) },
+    { name: 'Tom Kowalski', phone: '(215) 555-0163', address: '230 Hulmeville Rd, Langhorne', service: 'Seasonal cleanup', message: 'Fall cleanup and cut back the perennial beds.', status: 'contacted', at: ago(4), log: [['Call', 2, 'No answer, left a voicemail']], next: ['call', -1, 'Call back'] },
+    { name: 'Sofia Lindqvist', phone: '(267) 555-0193', address: '88 Station Ave, Bensalem', service: 'Planting', message: 'Small garden bed by the patio. Low maintenance plants please.', status: 'contacted', at: ago(6), log: [['Text', 4, 'Wants a visit after the 15th']], next: ['text', 0, 'Text to book a visit'] },
+    { name: 'Derek Huang', phone: '(215) 555-0154', address: '310 Knights Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing next season. Also interested in aeration.', status: 'contacted', at: ago(8), log: [['Call', 7, 'Talked, wants pricing in February']], next: ['call', 60, 'Call in February'] },
+    { name: 'Alicia Brennan', phone: '(267) 555-0124', address: '77 Penn St, Morrisville', service: 'Mulch', message: 'Front beds need fresh mulch, brown not red. About 6 beds.', status: 'site_visit', at: ago(5), log: [['Call', 4, 'Booked visit for today, 9:00 AM']], next: ['visit', 0, 'Site visit 9:00 AM'] },
+    { name: 'Heather Monroe', phone: '(215) 555-0171', address: '64 Sycamore Ln, Newtown Grant', service: 'Bed edging and shrubs', message: 'Re-edge all beds and trim the hedges along the driveway.', status: 'site_visit', at: ago(4), log: [['Text', 3, 'Booked visit for today, 2:00 PM']], next: ['visit', 0, 'Site visit 2:00 PM'] },
+    { name: 'Kevin Ostrowski', phone: '(215) 555-0178', address: '1415 Byberry Rd, Philadelphia', service: 'Bed edging and shrubs', message: 'Shrubs are overgrown and covering the front windows. Need them shaped and beds re-edged.', status: 'quote_sent', budget: 1450, at: ago(9), log: [['Visit', 7, 'Measured, about 40 feet of shrubs'], ['Email', 5, 'Quote sent, $1,450']], next: ['call', -2, 'Follow up on quote'] },
+    { name: 'Rachel Ambrose', phone: '(215) 555-0131', address: '19 Ford Rd, Bensalem', service: 'Lawn mowing', message: 'Weekly mowing starting in spring. Corner lot, medium yard.', status: 'quote_sent', budget: 1800, at: ago(10), log: [['Text', 6, 'Quote sent, $1,800 for the season']], next: ['text', 0, 'Follow up on quote'] },
+    { name: 'Carla Mendes', phone: '(267) 555-0166', address: '5 Elm Ave, Morrisville', service: 'Planting', message: 'Two dogwoods in the front yard.', status: 'quote_sent', budget: 760, at: ago(12), log: [['Visit', 9, 'Picked spots by the walk'], ['Text', 8, 'Quote sent, $760']], next: ['call', -4, 'Follow up on quote'] },
+    { name: 'Gina Castellano', phone: '(267) 555-0156', address: '3 Mill Creek Rd, Bristol', service: 'Mulch', message: 'Mulch and edging for front and side beds.', status: 'won', budget: 980, at: ago(14), log: [['Text', 12, 'Quote sent, $980'], ['Call', 10, 'Said yes, booked for Tuesday'], ['Job', 3, 'Done, sent before and after photos']] },
+    { name: 'Brian Leary', phone: '(215) 555-0109', address: '560 Woodbourne Rd, Langhorne', service: 'Lighting', message: 'Roofline lights for the holidays, same as the neighbors.', status: 'won', budget: 1250, at: ago(15), log: [['Call', 13, 'Said yes'], ['Job', 0, 'Install set for Dec 6']] },
+    { name: 'Luis Ortega', phone: '(267) 555-0115', address: '1120 Street Rd, Bensalem', service: 'Seasonal cleanup', message: '', status: 'won', budget: 640, at: ago(13), manual: true, log: [['Call', 13, 'Called in, not from the website'], ['Job', 9, 'Done']] },
+    { name: 'Patrice Dunn', phone: '(215) 555-0183', address: '22 Oak Ave, Bensalem', service: 'Mulch', message: 'Red mulch for the island bed and the front.', status: 'won', budget: 540, at: ago(20), log: [['Text', 18, 'Said yes'], ['Job', 15, 'Done']] },
+    { name: 'James Okafor', phone: '(215) 555-0147', address: '201 Pine St, Morrisville', service: 'Lawn mowing', message: 'Every other week mowing.', status: 'lost', budget: 900, at: ago(22), log: [['Text', 18, 'Quote sent, $900'], ['Text', 12, 'Went with a cheaper quote']] },
+    { name: 'Wendy Pratt', phone: '(267) 555-0129', address: '9 Cedar Ln, Newtown Grant', service: 'Planting', message: 'Privacy trees along the back fence.', status: 'lost', at: ago(25), log: [['Call', 23, 'Out of budget for now, try in spring']] }
   ];
   LEADS.forEach(function (l, i) {
     l.id = i + 1;
-    l.notes = (l.notes || []).map(function (n) { return { body: n[0], at: ago(n[1]) }; });
+    l.log = (l.log || []).map(function (e) { return { how: e[0], at: ago(e[1]), what: e[2] }; });
+    if (l.next) l.next = { kind: l.next[0], due: NOW + l.next[1] * DAY, what: l.next[2] };
+    l.notes = [];
   });
+  var DONE = { call: 0, text: 0, visit: 0, quote: 0 };
 
-  var TAB = 'all', VIEW = 'list', OPEN = {};
-  var $ = function (id) { return document.getElementById(id); };
+  var view = document.getElementById('view');
+  var status = document.getElementById('status');
+  var F = { svc: 'all', stage: 'all', q: '', sort: 'newest', col: 'new' };
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function stage(l) { return STAGES.filter(function (s) { return s.key === l.status; })[0] || STAGES[0]; }
-  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function byId(id) { return LEADS.filter(function (l) { return l.id === id; })[0]; }
+  function stage(l) { return STAGES.filter(function (s) { return s.key === l.status; })[0]; }
   function town(l) { return l.address.split(', ').pop(); }
-  function street(l) { return l.address.split(', ')[0]; }
-  function when(t) {
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function tel(l) { return '+1' + l.phone.replace(/[^0-9]/g, ''); }
+  function date(t) { return new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function since(t) {
     var d = Math.floor((NOW - t) / DAY);
-    if (d < 1) { var h = Math.max(1, Math.round((NOW - t) / 36e5)); return h + 'h ago'; }
-    if (d === 1) return 'Yesterday';
-    if (d < 7) return d + ' days ago';
-    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    if (d < 1) return Math.max(1, Math.round((NOW - t) / 36e5)) + 'h ago';
+    return d === 1 ? 'yesterday' : d + ' days ago';
   }
-  function pill(l) { var s = stage(l); return '<span class="pill ' + (s.key === 'new' ? 'new' : s.type) + '">' + esc(s.label) + '</span>'; }
+  function last(l) { return l.log.length ? l.log[l.log.length - 1] : null; }
+  function stageTag(l) {
+    var cls = l.status === 'new' ? ' hot' : l.status === 'lost' ? ' warn' : '';
+    return '<span class="tag' + cls + '">' + esc(stage(l).label) + '</span>';
+  }
+  function svcShort(s) { return { 'Bed edging and shrubs': 'Beds and shrubs', 'Seasonal cleanup': 'Cleanup' }[s] || s; }
 
-  function filtered() {
-    var q = $('search').value.trim().toLowerCase();
-    return LEADS.filter(function (l) {
-      return !q || (l.name + ' ' + l.address + ' ' + l.service + ' ' + l.message + ' ' + l.phone).toLowerCase().indexOf(q) !== -1;
-    }).sort(function (a, b) { return b.at - a.at; });
+  // ---------- Today ----------
+  function todayCard(l, kind) {
+    var line, actions;
+    if (kind === 'new') {
+      line = 'New · came in ' + since(l.at) + ' · ' + (l.manual ? 'added by hand' : 'website form');
+    } else {
+      var late = Math.round((NOW - l.next.due) / DAY);
+      var e = last(l);
+      line = esc(l.next.what) + (late > 0 ? ' · ' + late + (late === 1 ? ' day' : ' days') + ' late' : '') + (e ? ' · last: ' + esc(e.how) + ' ' + date(e.at) : '') + (l.budget ? ' · ' + money(l.budget) : '');
+    }
+    var how = kind === 'new' ? (l.text ? 'text' : 'call') : l.next.kind;
+    if (how === 'visit') {
+      actions = '<a class="btn primary" href="#/lead/' + l.id + '">Open lead</a><button type="button" data-log="visit" data-id="' + l.id + '">Visit done</button>';
+    } else if (how === 'text') {
+      actions = '<a class="btn primary" href="sms:' + tel(l) + '" data-sample>Text ' + esc(l.phone) + '</a><button type="button" data-log="text" data-id="' + l.id + '">Log text</button>';
+    } else {
+      actions = '<a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><button type="button" data-log="call" data-id="' + l.id + '">Log call</button>';
+    }
+    return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a>'
+      + '<p class="sub">' + esc(town(l)) + ' · ' + esc(l.service) + '</p>'
+      + '<p class="mono">' + line + '</p>'
+      + (kind === 'new' && l.message ? '<p class="quote">' + esc(l.message) + '</p>' : '')
+      + '<div class="actions">' + actions + '</div></li>';
+  }
+  function group(title, list, kind) {
+    if (!list.length) return '';
+    return '<div><h3>' + title + '</h3><ul class="cards">' + list.map(function (l) { return todayCard(l, kind); }).join('') + '</ul></div>';
+  }
+  function renderToday() {
+    var due = LEADS.filter(function (l) { return l.next && l.next.due <= NOW + DAY / 2 && l.status !== 'won' && l.status !== 'lost'; })
+      .sort(function (a, b) { return a.next.due - b.next.due; });
+    var fresh = LEADS.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return b.at - a.at; });
+    var of = function (k) { return due.filter(function (l) { return l.next.kind === k; }); };
+    var calls = of('call'), texts = of('text'), visits = of('visit');
+    var newCall = fresh.filter(function (l) { return !l.text; }), newText = fresh.filter(function (l) { return l.text; });
+    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; }).reduce(function (t, l) { return t + l.budget; }, 0);
+    var meter = function (label, done, total) { return '<li class="' + (done ? 'used' : '') + '">' + label + ' <strong>' + done + '/' + (done + total) + '</strong></li>'; };
+    view.innerHTML = '<h1 class="day">' + date(NOW) + '</h1>'
+      + '<ul class="meters" aria-label="Done today">'
+      + meter('Calls', DONE.call, calls.length + newCall.length)
+      + meter('Texts', DONE.text, texts.length + newText.length)
+      + meter('Site visits', DONE.visit, visits.length)
+      + '<li>Quotes out <strong>' + LEADS.filter(function (l) { return l.status === 'quote_sent'; }).length + '</strong></li>'
+      + '<li>Won this month <strong>' + money(won) + '</strong></li></ul>'
+      + '<h2>Due (' + due.length + ')</h2>'
+      + (due.length ? '<div class="groups">' + group('Site visits', visits, 'due') + group('Call', calls, 'due') + group('Text', texts, 'due') + '</div>' : '<p class="empty">Nothing due. Nice.</p>')
+      + '<hr><h2>New to contact (' + fresh.length + ')</h2>'
+      + (fresh.length ? '<div class="groups">' + group('Call', newCall, 'new') + group('Text', newText, 'new') + '</div>' : '<p class="empty">Every new lead has been contacted.</p>');
+    status.textContent = (due.length + fresh.length) + ' to do';
   }
 
-  function stats() {
-    var weekNew = LEADS.filter(function (l) { return NOW - l.at < 7 * DAY && l.status === 'new'; }).length;
-    var open = LEADS.filter(function (l) { return stage(l).type === 'open'; }).length;
-    var quotes = LEADS.filter(function (l) { return l.status === 'quote_sent' && l.budget; });
-    var won = LEADS.filter(function (l) { return l.status === 'won' && l.budget; });
-    var sum = function (a) { return a.reduce(function (t, l) { return t + Number(l.budget); }, 0); };
-    $('st-new').textContent = weekNew;
-    $('st-open').textContent = open;
-    $('st-quotes').textContent = money(sum(quotes));
-    $('st-quotes-n').textContent = quotes.length + (quotes.length === 1 ? ' quote' : ' quotes') + ' waiting';
-    $('st-won').textContent = money(sum(won));
-    $('st-won-n').textContent = won.length + (won.length === 1 ? ' job' : ' jobs') + ' booked';
+  // ---------- Board ----------
+  function svcChips(list) {
+    return '<div class="chips" role="group" aria-label="Service">'
+      + ['all'].concat(SERVICES).map(function (s) {
+        var n = s === 'all' ? list.length : list.filter(function (l) { return l.service === s; }).length;
+        return '<button type="button" data-svc="' + esc(s) + '" aria-pressed="' + (F.svc === s) + '">' + (s === 'all' ? 'All' : esc(svcShort(s))) + ' <small>' + n + '</small></button>';
+      }).join('') + '</div>';
+  }
+  function bySvc(list) { return F.svc === 'all' ? list : list.filter(function (l) { return l.service === F.svc; }); }
+  function stageSelect(l) {
+    return '<select data-stage="' + l.id + '" aria-label="Stage for ' + esc(l.name) + '">' + STAGES.map(function (s) {
+      return '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + s.label + '</option>';
+    }).join('') + '</select>';
+  }
+  function renderBoard() {
+    var list = bySvc(LEADS);
+    view.innerHTML = '<div class="filters board-filters"><div class="chip-rows">' + svcChips(LEADS) + '</div>'
+      + '<select id="town" aria-label="Town"><option value="">All towns</option>' + ['Bensalem', 'Bristol', 'Langhorne', 'Morrisville', 'Newtown Grant', 'Philadelphia'].map(function (t) { return '<option' + (F.town === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>'
+      + '<div class="chips board-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s) {
+        return '<button type="button" data-col="' + s.key + '" aria-pressed="' + (F.col === s.key) + '">' + s.label + ' <small>' + list.filter(function (l) { return (!F.town || town(l) === F.town) && l.status === s.key; }).length + '</small></button>';
+      }).join('') + '</div>'
+      + '<div class="board">' + STAGES.map(function (s) {
+        var items = list.filter(function (l) { return (!F.town || town(l) === F.town) && l.status === s.key; }).sort(function (a, b) { return b.at - a.at; });
+        return '<section class="column' + (F.col === s.key ? ' chosen' : '') + '" aria-label="' + s.label + '" style="border:0;padding:0"><h2>' + s.label + ' (' + items.length + ')</h2>'
+          + '<ul class="cards">' + (items.length ? items.map(function (l) {
+            return '<li class="card"><a class="card-name" href="#/lead/' + l.id + '">' + esc(l.name) + '</a><p class="sub">' + esc(town(l)) + '</p>'
+              + '<div class="tags"><span class="tag">' + esc(svcShort(l.service)) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + (l.manual ? '<span class="tag">By hand</span>' : '') + '</div>'
+              + stageSelect(l) + '</li>';
+          }).join('') : '<li class="mono" style="padding:6px 2px">Nothing here</li>') + '</ul></section>';
+      }).join('') + '</div>';
+    status.textContent = LEADS.length + ' leads · ' + LEADS.filter(function (l) { return l.status === 'won'; }).length + ' won';
   }
 
-  function tabs(list) {
-    var defs = [{ id: 'all', label: 'All', n: list.length }].concat(STAGES.map(function (s) {
-      return { id: s.key, label: s.label, n: list.filter(function (l) { return l.status === s.key; }).length };
-    }));
-    $('tabs').hidden = VIEW === 'board';
-    $('tabs').innerHTML = defs.map(function (t) {
-      return '<button type="button" role="tab" class="tab' + (t.id === TAB ? ' on' : '') + '" aria-selected="' + (t.id === TAB) + '" data-tab="' + t.id + '">' + esc(t.label) + '<b>' + t.n + '</b></button>';
+  // ---------- Leads ----------
+  function renderLeads(keepFocus) {
+    var q = F.q.toLowerCase();
+    var searched = LEADS.filter(function (l) { return !q || (l.name + ' ' + l.address + ' ' + l.phone + ' ' + l.service).toLowerCase().indexOf(q) !== -1; });
+    var list = bySvc(searched).filter(function (l) { return F.stage === 'all' || l.status === F.stage; });
+    var sorts = {
+      newest: function (a, b) { return b.at - a.at; },
+      name: function (a, b) { return a.name.localeCompare(b.name); },
+      budget: function (a, b) { return (b.budget || 0) - (a.budget || 0); },
+      stage: function (a, b) { return STAGES.indexOf(stage(a)) - STAGES.indexOf(stage(b)) || b.at - a.at; }
+    };
+    list.sort(sorts[F.sort]);
+    var stagePool = bySvc(searched);
+    var rows = list.map(function (l) {
+      var e = last(l);
+      return '<li><a href="#/lead/' + l.id + '"><span class="c-name">' + esc(l.name) + '</span><span class="c-stage">' + stageTag(l) + '</span>'
+        + '<span class="c-town">' + esc(town(l)) + '<span class="narrow-svc"> · ' + esc(l.service) + '</span></span><span class="c-svc">' + esc(l.service) + '</span>'
+        + '<span class="c-budget">' + (l.budget ? money(l.budget) : '') + '</span><span class="c-phone">' + esc(l.phone) + '</span>'
+        + '<span class="c-last">' + (e ? '<span class="tag hot">' + esc(e.how) + ' · ' + date(e.at) + '</span>' : '<span class="tag">Came in ' + date(l.at) + '</span>') + '</span></a></li>';
     }).join('');
+    view.innerHTML = '<div class="filters"><input type="search" id="q" placeholder="Search name, street, phone" aria-label="Search leads" value="' + esc(F.q) + '">'
+      + '<select id="sort" aria-label="Sort"><option value="newest">Sort: newest first</option><option value="stage">Sort: stage</option><option value="budget">Sort: budget</option><option value="name">Sort: name</option></select>'
+      + '<div class="chip-rows">' + svcChips(searched)
+      + '<div class="chips" role="group" aria-label="Stage"><button type="button" data-stagef="all" aria-pressed="' + (F.stage === 'all') + '">Any stage <small>' + stagePool.length + '</small></button>'
+      + STAGES.map(function (s) { return '<button type="button" data-stagef="' + s.key + '" aria-pressed="' + (F.stage === s.key) + '">' + s.label + ' <small>' + stagePool.filter(function (l) { return l.status === s.key; }).length + '</small></button>'; }).join('')
+      + '</div></div></div>'
+      + '<p class="mono count">' + list.length + (list.length === 1 ? ' lead' : ' leads') + '</p>'
+      + (list.length ? '<div class="thead"><span class="c-name">Name</span><span class="c-town">Town</span><span class="c-svc">Service</span><span class="c-stage">Stage</span><span class="c-budget">Budget</span><span class="c-phone">Phone</span><span class="c-last">Last contact</span></div><ul class="rows">' + rows + '</ul>' : '<p class="empty">No leads match.</p>');
+    document.getElementById('sort').value = F.sort;
+    if (keepFocus) { var qi = document.getElementById('q'); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+    status.textContent = LEADS.length + ' leads';
   }
 
-  function notes(l) {
-    if (!l.notes.length) return '<p class="note-empty">No notes yet.</p>';
-    return l.notes.slice().sort(function (a, b) { return b.at - a.at; }).map(function (n) {
-      return '<div class="note"><div class="note-meta">Ryan · ' + when(n.at) + '</div>' + esc(n.body) + '</div>';
-    }).join('');
+  // ---------- One lead ----------
+  function renderLead(id) {
+    var l = byId(id);
+    if (!l) { view.innerHTML = '<p class="empty">That lead is not here.</p>'; return; }
+    var hist = l.log.slice().reverse().map(function (e) { return '<li><strong>' + esc(e.how) + '</strong> <span class="mono">' + date(e.at) + '</span><p>' + esc(e.what) + '</p></li>'; }).join('');
+    hist += '<li><strong>' + (l.manual ? 'Added by hand' : 'Estimate form') + '</strong> <span class="mono">' + date(l.at) + '</span><p>' + (l.message ? esc(l.message) : 'No message') + '</p></li>';
+    view.innerHTML = '<a class="back mono" href="' + BACK + '">← ' + BACK_LABEL + '</a>'
+      + '<h1 class="name">' + esc(l.name) + '</h1>'
+      + '<div class="tags">' + stageTag(l) + '<span class="tag">' + esc(l.service) + '</span>' + (l.budget ? '<span class="tag hot">' + money(l.budget) + '</span>' : '') + '</div>'
+      + '<div class="actions"><a class="btn primary" href="tel:' + tel(l) + '" data-sample>Call ' + esc(l.phone) + '</a><a class="btn" href="sms:' + tel(l) + '" data-sample>Text</a></div>'
+      + '<div class="lead-cols"><div>'
+      + (l.message ? '<section><h2>What they asked for</h2><p class="quote" style="font-size:18px">' + esc(l.message) + '</p></section>' : '')
+      + '<section><h2>History</h2><ul class="history">' + hist + '</ul></section>'
+      + '<section><h2>Notes</h2><div>' + (l.notes.length ? l.notes.map(function (n) { return '<p style="margin-bottom:10px">' + esc(n.body) + ' <span class="mono">' + since(n.at) + '</span></p>'; }).join('') : '<p class="mono">No notes yet.</p>') + '</div>'
+      + '<div class="stack"><textarea id="note" placeholder="Add a note" aria-label="Add a note"></textarea><button type="button" data-note="' + l.id + '">Save note</button></div></section>'
+      + '</div><div>'
+      + '<section><h2>Stage</h2>' + stageSelect(l) + '</section>'
+      + '<section><h2>Details</h2><dl><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Address</dt><dd>' + esc(l.address) + ', PA</dd><dt>Project type</dt><dd>' + esc(l.service) + '</dd><dt>Budget</dt><dd>' + (l.budget ? money(l.budget) : 'Not quoted yet') + '</dd><dt>Source</dt><dd>' + (l.manual ? 'Added by hand' : 'Website estimate form') + '</dd><dt>Came in</dt><dd>' + date(l.at) + '</dd></dl></section>'
+      + '</div></div>';
+    status.textContent = '';
   }
 
-  function body(l) {
-    var tel = l.phone.replace(/[^0-9]/g, '');
-    var rows = [
-      ['Phone', '<a href="tel:+1' + tel + '">' + esc(l.phone) + '</a>'],
-      ['Address', esc(l.address) + ', PA'],
-      ['Project type', esc(l.service)],
-      ['Budget', l.budget ? money(l.budget) : '<span style="color:var(--muted)">Not quoted yet</span>'],
-      ['Message', l.message ? esc(l.message) : '<span style="color:var(--muted)">No message</span>'],
-      ['Source', l.manual ? 'Added by hand' : 'Website estimate form']
-    ];
-    var opts = STAGES.map(function (s) { return '<option value="' + s.key + '"' + (s.key === l.status ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('');
-    return '<div class="lead-body" id="body-' + l.id + '">'
-      + '<div><table class="lead-table">' + rows.map(function (r) { return '<tr><td class="k">' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>'
-      + '<div class="quick"><a href="tel:+1' + tel + '" data-demo>Call</a><a class="alt" href="sms:+1' + tel + '" data-demo>Text</a></div></div>'
-      + '<div class="side"><label class="crm-row">Status <select class="crm-select" data-status="' + l.id + '">' + opts + '</select></label>'
-      + '<h4>Notes</h4><div>' + notes(l) + '</div>'
-      + '<textarea class="note-input" data-note="' + l.id + '" rows="2" placeholder="Add a note" aria-label="Add a note"></textarea>'
-      + '<button type="button" class="plain-btn" data-add-note="' + l.id + '">Add note</button></div>'
-      + '</div>';
+  // ---------- Router ----------
+  var SCREENS = { '': 'Today', board: 'Board', leads: 'All leads' };
+  var BACK = '#/', BACK_LABEL = 'Today', current = null;
+  function parse() {
+    var p = location.hash.replace(/^#\/?/, '').split('/');
+    if (p[0] === 'lead' && /^\d+$/.test(p[1] || '')) return { screen: 'lead', id: +p[1] };
+    return { screen: Object.prototype.hasOwnProperty.call(SCREENS, p[0]) ? p[0] : '' };
+  }
+  function draw() {
+    var at = parse();
+    if (at.screen === 'lead') renderLead(at.id);
+    else if (at.screen === 'board') renderBoard();
+    else if (at.screen === 'leads') renderLeads();
+    else renderToday();
+    document.title = (at.screen === 'lead' ? byId(at.id) && byId(at.id).name : SCREENS[at.screen]) + ' · Leads · Breen’s';
+    return at;
+  }
+  function route() {
+    var at = parse();
+    if (current !== null && current !== 'lead') { BACK = '#/' + current; BACK_LABEL = SCREENS[current]; }
+    current = at.screen;
+    [].forEach.call(document.querySelectorAll('#nav a'), function (a) {
+      if (a.dataset.screen === at.screen) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    draw();
+    window.scrollTo(0, 0);
+  }
+  function refresh() { var y = window.scrollY; draw(); window.scrollTo(0, y); }
+
+  // ---------- Toast with undo ----------
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg, undo) {
+    toastEl.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button type="button" id="undo">Undo</button>' : '');
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 5000);
+    if (undo) document.getElementById('undo').onclick = function () { undo(); toastEl.hidden = true; refresh(); };
   }
 
-  function listView(list) {
-    var shown = TAB === 'all' ? list : list.filter(function (l) { return l.status === TAB; });
-    $('count').textContent = shown.length + (shown.length === 1 ? ' lead' : ' leads');
-    if (!shown.length) return '<p class="empty">No leads here yet.</p>';
-    return '<div class="leads">' + shown.map(function (l) {
-      var open = !!OPEN[l.id];
-      return '<div class="lead' + (open ? ' open' : '') + '">'
-        + '<button type="button" class="lead-head" data-open="' + l.id + '" aria-expanded="' + open + '" aria-controls="body-' + l.id + '">'
-        + '<span class="lead-who"><span class="lead-name">' + esc(l.name) + '</span><span class="lead-sub">' + esc(town(l)) + ' · ' + esc(l.phone) + '</span></span>'
-        + '<span class="lead-svc">' + esc(l.service) + '<span>' + esc(street(l)) + '</span></span>'
-        + '<span class="lead-right"><span class="when">' + when(l.at) + '</span>' + pill(l) + '<span class="chev" aria-hidden="true"></span></span>'
-        + '</button>' + (open ? body(l) : '') + '</div>';
-    }).join('') + '</div>';
-  }
-
-  function boardView(list) {
-    $('count').textContent = list.length + (list.length === 1 ? ' lead' : ' leads') + ' across ' + STAGES.length + ' stages';
-    return '<div class="board">' + STAGES.map(function (s) {
-      var items = list.filter(function (l) { return l.status === s.key; });
-      return '<section class="col" aria-label="' + esc(s.label) + '"><h3>' + esc(s.label) + '<b>' + items.length + '</b></h3>'
-        + (items.length ? items.map(function (l) {
-          return '<button type="button" class="bcard" data-jump="' + l.id + '"><b>' + esc(l.name) + '</b><span>' + esc(l.service) + ' · ' + esc(town(l)) + '</span>'
-            + (l.budget ? '<em>' + money(l.budget) + '</em>' : '<span>' + when(l.at) + '</span>') + '</button>';
-        }).join('') : '<p class="col-empty">Nothing here</p>')
-        + '</section>';
-    }).join('') + '</div>';
-  }
-
-  function render() {
-    var list = filtered();
-    stats();
-    tabs(list);
-    $('view').innerHTML = VIEW === 'list' ? listView(list) : boardView(list);
-  }
-
-  function setView(v) {
-    VIEW = v;
-    $('v-list').setAttribute('aria-pressed', v === 'list');
-    $('v-board').setAttribute('aria-pressed', v === 'board');
-    render();
-  }
+  function snapshot(l) { return { status: l.status, next: l.next, log: l.log.slice() }; }
+  function restore(l, s, kind) { l.status = s.status; l.next = s.next; l.log = s.log; DONE[kind]--; }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-tab],[data-open],[data-jump],[data-add-note],[data-demo]');
+    var t = e.target.closest('[data-sample],[data-log],[data-svc],[data-stagef],[data-col],[data-note]');
     if (!t) return;
-    if (t.hasAttribute('data-demo')) { e.preventDefault(); t.textContent = 'Sample number'; return; }
-    if (t.dataset.tab) { TAB = t.dataset.tab; render(); return; }
-    if (t.dataset.open) { var id = +t.dataset.open; OPEN[id] = !OPEN[id]; render(); return; }
-    if (t.dataset.jump) { var j = +t.dataset.jump; OPEN = {}; OPEN[j] = true; TAB = 'all'; setView('list'); var el = document.querySelector('[data-open="' + j + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } return; }
-    if (t.dataset.addNote) {
-      var n = +t.dataset.addNote, box = document.querySelector('[data-note="' + n + '"]');
-      var txt = box.value.trim(); if (!txt) { box.focus(); return; }
-      LEADS.filter(function (l) { return l.id === n; })[0].notes.push({ body: txt, at: Date.now() });
-      render();
+    if (t.hasAttribute('data-sample')) { e.preventDefault(); toast('Sample lead. On the real tracker this dials or texts from your phone.'); return; }
+    if (t.dataset.log) {
+      var l = byId(+t.dataset.id), kind = t.dataset.log, s = snapshot(l);
+      DONE[kind]++;
+      if (kind === 'visit') { l.log.push({ how: 'Visit', at: Date.now(), what: 'Site visit done' }); l.next = { kind: 'text', due: NOW + 2 * DAY, what: 'Send the quote' }; }
+      else {
+        l.log.push({ how: kind === 'call' ? 'Call' : 'Text', at: Date.now(), what: kind === 'call' ? 'Called' : 'Texted' });
+        if (l.status === 'new') l.status = 'contacted';
+        l.next = { kind: kind, due: NOW + 3 * DAY, what: l.status === 'quote_sent' ? 'Follow up on quote' : 'Follow up' };
+      }
+      refresh();
+      toast((kind === 'visit' ? 'Visit logged for ' : kind === 'call' ? 'Call logged for ' : 'Text logged for ') + l.name + '.', function () { restore(l, s, kind); });
+      return;
+    }
+    if (t.dataset.svc) { F.svc = t.dataset.svc; refresh(); return; }
+    if (t.dataset.stagef) { F.stage = t.dataset.stagef; refresh(); return; }
+    if (t.dataset.col) { F.col = t.dataset.col; refresh(); return; }
+    if (t.dataset.note) {
+      var box = document.getElementById('note'), txt = box.value.trim();
+      if (!txt) { box.focus(); return; }
+      byId(+t.dataset.note).notes.push({ body: txt, at: Date.now() });
+      refresh(); toast('Note saved.');
     }
   });
   document.addEventListener('change', function (e) {
-    var s = e.target.closest('[data-status]'); if (!s) return;
-    LEADS.filter(function (l) { return l.id === +s.dataset.status; })[0].status = s.value;
-    render();
-    var again = document.querySelector('[data-status="' + s.dataset.status + '"]'); if (again) again.focus();
+    var t = e.target;
+    if (t.dataset.stage) {
+      var l = byId(+t.dataset.stage), was = l.status;
+      l.status = t.value;
+      refresh();
+      toast(l.name + ' moved to ' + stage(l).label.toLowerCase() + '.', function () { l.status = was; });
+    } else if (t.id === 'sort') { F.sort = t.value; refresh(); }
+    else if (t.id === 'town') { F.town = t.value; refresh(); }
   });
-  $('search').addEventListener('input', render);
-  $('v-list').addEventListener('click', function () { setView('list'); });
-  $('v-board').addEventListener('click', function () { setView('board'); });
+  document.addEventListener('input', function (e) { if (e.target.id === 'q') { F.q = e.target.value; renderLeads(true); } });
 
-  var sheet = $('sheet');
-  function closeSheet() { sheet.hidden = true; $('add-open').focus(); }
-  $('add-open').addEventListener('click', function () { sheet.hidden = false; $('a-name').focus(); });
-  $('add-cancel').addEventListener('click', closeSheet);
-  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
-  $('add-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var addr = $('a-addr').value.trim() || 'No address, Bensalem';
-    if (addr.indexOf(',') === -1) addr += ', Bensalem';
-    LEADS.push({ id: LEADS.length + 1, name: $('a-name').value.trim(), phone: $('a-phone').value.trim() || '(215) 555-0100', address: addr, service: $('a-svc').value, message: '', status: 'new', at: Date.now(), notes: [], manual: true });
-    this.reset(); sheet.hidden = true; TAB = 'all'; setView('list');
-  });
-
-  render();
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
