@@ -213,6 +213,19 @@
     box.addEventListener('cancel', function (e) { e.preventDefault(); closeBox(); });
   }
 
+  // Town map: lines draw out from Bensalem to each town once the map scrolls into view.
+  var tmap = document.querySelector('.tmap');
+  if (tmap && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tmap.classList.add('is-waiting');
+    var mapSpy = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      void tmap.offsetWidth;
+      tmap.classList.remove('is-waiting');
+      mapSpy.disconnect();
+    }, { threshold: 0.35 });
+    mapSpy.observe(tmap);
+  }
+
   // Estimate pop-up: every button marked data-open-estimate opens it; closes with a short exit like the photo popup.
   var estimate = document.getElementById('estimate');
   if (estimate) {

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/blg.css?v=24">
-  <link rel="stylesheet" href="css/site.css?v=24">
+  <link rel="stylesheet" href="css/blg.css?v=25">
+  <link rel="stylesheet" href="css/site.css?v=25">
 </head>
 <body class="blg-root">
   <a class="skip blg-btn blg-btn--primary" href="#main">Skip to content</a>
@@ -138,7 +138,36 @@
 
     <!-- About -->
     <section class="about" id="about">
-      <div class="about__img"><img src="assets/mulch-shrubs.jpg" alt="Trimmed shrubs in a fresh bed along a stone retaining wall" loading="lazy"></div>
+      <!-- Service-area map: the Delaware River for bearings, Bensalem as home base, and a line
+           drawing out to each town (nearest first) as the section scrolls into view.
+           Positions are the towns' real coordinates. -->
+      <div class="about__img about__map" aria-hidden="true">
+        <div class="tmap">
+        <svg class="tmap__lines" viewBox="0 0 400 500">
+          <path class="tmap__nj" d="M21.8 540.0 C25.5 527.3 34.2 482.9 43.6 463.9 C53.1 444.9 71.8 437.8 78.5 425.9 C85.3 414.0 80.5 401.3 84.4 392.6 C88.2 383.9 94.7 379.1 101.8 373.6 C109.0 368.1 119.4 364.9 127.3 359.3 C135.2 353.8 142.4 346.7 149.1 340.3 C155.8 334.0 160.6 327.6 167.3 321.3 C173.9 315.0 181.8 308.3 189.1 302.3 C196.4 296.3 202.4 289.9 210.9 285.2 C219.4 280.4 230.3 277.7 240.0 273.8 C249.7 269.8 259.6 264.1 269.1 261.4 C278.5 258.7 288.2 261.6 296.7 257.6 C305.2 253.6 312.7 246.0 320.0 237.6 C327.3 229.2 335.0 217.8 340.4 207.2 C345.7 196.6 350.8 183.4 352.0 173.9 C353.2 164.4 350.8 156.7 347.6 150.2 C344.5 143.7 340.5 140.5 333.1 135.0 C325.7 129.4 312.0 124.7 303.3 116.9 C294.5 109.1 288.8 100.3 280.7 88.4 C272.6 76.5 266.2 65.4 254.5 45.6 C242.9 25.8 218.2 -17.8 210.9 -30.5 L420 -30.5 L420 540 L21.8 540 Z"/>
+          <circle class="tmap__ring" cx="217.5" cy="251.0" r="68.8"/>
+          <circle class="tmap__ring" cx="217.5" cy="251.0" r="137.7"/>
+          <circle class="tmap__ring" cx="217.5" cy="251.0" r="206.5"/>
+          <path class="tmap__river" d="M21.8 540.0 C25.5 527.3 34.2 482.9 43.6 463.9 C53.1 444.9 71.8 437.8 78.5 425.9 C85.3 414.0 80.5 401.3 84.4 392.6 C88.2 383.9 94.7 379.1 101.8 373.6 C109.0 368.1 119.4 364.9 127.3 359.3 C135.2 353.8 142.4 346.7 149.1 340.3 C155.8 334.0 160.6 327.6 167.3 321.3 C173.9 315.0 181.8 308.3 189.1 302.3 C196.4 296.3 202.4 289.9 210.9 285.2 C219.4 280.4 230.3 277.7 240.0 273.8 C249.7 269.8 259.6 264.1 269.1 261.4 C278.5 258.7 288.2 261.6 296.7 257.6 C305.2 253.6 312.7 246.0 320.0 237.6 C327.3 229.2 335.0 217.8 340.4 207.2 C345.7 196.6 350.8 183.4 352.0 173.9 C353.2 164.4 350.8 156.7 347.6 150.2 C344.5 143.7 340.5 140.5 333.1 135.0 C325.7 129.4 312.0 124.7 303.3 116.9 C294.5 109.1 288.8 100.3 280.7 88.4 C272.6 76.5 266.2 65.4 254.5 45.6 C242.9 25.8 218.2 -17.8 210.9 -30.5"/>
+          <line class="tmap__spoke" style="--i:0" x1="217.5" y1="251.0" x2="237.8" y2="183.4" pathLength="1"/>
+          <line class="tmap__spoke" style="--i:1" x1="217.5" y1="251.0" x2="289.5" y2="254.8" pathLength="1"/>
+          <line class="tmap__spoke" style="--i:2" x1="217.5" y1="251.0" x2="213.1" y2="104.5" pathLength="1"/>
+          <line class="tmap__spoke" style="--i:3" x1="217.5" y1="251.0" x2="336.0" y2="149.2" pathLength="1"/>
+          <line class="tmap__spoke" style="--i:4" x1="217.5" y1="251.0" x2="61.8" y2="395.5" pathLength="1"/>
+        </svg>
+        <span class="tmap__state" style="left:70.9%; top:66.2%">New Jersey</span>
+        <span class="tmap__river-name" style="left:41%; top:70.5%">Delaware River</span>
+        <span class="tmap__mi" style="left:42.2%; top:40.5%">5 mi</span>
+        <span class="tmap__mi" style="left:30.0%; top:30.7%">10 mi</span>
+        <span class="tmap__mi" style="left:5.8%; top:36.1%">15 mi</span>
+        <span class="tmap__town" style="--i:0; left:59.5%; top:36.7%">Langhorne</span>
+        <span class="tmap__town" style="--i:1; left:72.4%; top:51.0%">Bristol</span>
+        <span class="tmap__town tmap__town--left" style="--i:2; left:53.3%; top:20.9%">Newtown Grant</span>
+        <span class="tmap__town tmap__town--left" style="--i:3; left:84.0%; top:29.8%">Morrisville</span>
+        <span class="tmap__town" style="--i:4; left:15.5%; top:79.1%">Philadelphia</span>
+        <span class="tmap__town tmap__town--home tmap__town--left" style="left:54.4%; top:50.2%">Bensalem<small>Home base</small></span>
+        </div>
+      </div>
       <div class="about__body">
         <h2 class="about__quote">Working yards in Bensalem, Bristol, Langhorne, Morrisville, Newtown Grant and Philadelphia.</h2>
       </div>
@@ -281,6 +310,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=24"></script>
+  <script src="js/main.js?v=25"></script>
 </body>
 </html>

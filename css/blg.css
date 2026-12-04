@@ -115,6 +115,28 @@
 .about { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); padding: var(--space-7) var(--space-5) var(--space-7) 0; max-width: 1600px; margin: 0 auto; }
 .about__img { aspect-ratio: 4 / 5; max-height: 92vh; width: 100%; overflow: hidden; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 .about__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Service-area map in the about slot: towns at their real coordinates, Bensalem as home base. */
+.about__map { position: relative; background: var(--paper); }
+.tmap { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 4 / 5; max-width: 100%; font: 500 15px/1.2 var(--font-sans); color: var(--evergreen); user-select: none; }
+.tmap__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tmap__nj { fill: #e6ecdd; }
+.tmap__ring { fill: none; stroke: #d3dccd; stroke-width: 1; }
+.tmap__river { fill: none; stroke: #b7cfd3; stroke-width: 5; stroke-linecap: round; }
+.tmap__spoke { stroke: var(--evergreen); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 450ms cubic-bezier(.32,.72,0,1) calc(var(--i) * 180ms); }
+.tmap__state, .tmap__river-name { position: absolute; transform: translate(-50%, -50%); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tmap__river-name { color: #4f7178; transform: translate(-50%, -50%) rotate(-43deg); }
+.tmap__mi { position: absolute; transform: translate(-50%, -50%); padding: 0 6px; background: var(--paper); font-size: 12px; color: var(--muted); }
+.tmap__town { position: absolute; transform: translateY(-.6em); padding-left: 16px; white-space: nowrap; text-shadow: 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 6px var(--paper); transition: opacity 240ms ease-out calc(var(--i) * 180ms + 380ms); }
+.tmap__town::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--evergreen); box-shadow: 0 0 0 3px var(--paper); }
+.tmap__town--left { transform: translate(-100%, -.6em); padding: 0 16px 0 0; }
+.tmap__town--left::before { left: auto; right: 0; margin: -5px -5px 0 0; }
+.tmap__town--home { font-weight: 600; font-size: 17px; transition: none; }
+.tmap__town--home::before { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--lime); box-shadow: 0 0 0 2px var(--evergreen), 0 0 0 5px var(--paper); }
+.tmap__town--home.tmap__town--left { padding-right: 22px; text-align: right; transform: translate(-100%, -1.7em); }
+.tmap__town--home.tmap__town--left::before { margin: -9px -9px 0 0; top: 1.7em; }
+.tmap__town--home small { display: block; font: 400 13px/1.3 var(--font-sans); color: var(--muted); }
+.tmap.is-waiting .tmap__spoke { stroke-dashoffset: 1; transition: none; }
+.tmap.is-waiting .tmap__town:not(.tmap__town--home) { opacity: 0; transition: none; }
 .about__body { max-width: 560px; }
 .about__quote { font: 600 clamp(32px, 3.4vw, 48px)/1.12 var(--font-sans); letter-spacing: -.022em; margin: 0; color: var(--evergreen); text-wrap: balance; }
 .about__btn { margin-top: var(--space-5); min-height: 56px; padding: 0 32px; }
@@ -126,6 +148,7 @@
   .fw-media { aspect-ratio: 4 / 3; }
   .about { grid-template-columns: 1fr; padding: 0 0 72px; gap: var(--space-5); }
   .about__img { aspect-ratio: 4 / 3; border-radius: 0; }
+  .about__img.about__map { aspect-ratio: 4 / 5; max-height: none; }
   .about__body { padding: 0 var(--space-4); }
 }
 .fw-track.is-jumping .fw-slide { transition: none; }
