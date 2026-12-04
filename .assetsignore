@@ -1,0 +1,8 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+wrangler.jsonc
+build_pages.py
+__pycache__

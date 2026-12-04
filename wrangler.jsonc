@@ -1,0 +1,10 @@
+{
+  // Static hosting for the Breen's Landscaping & Gardening mockup at breens.morganwebco.com.
+  "name": "breens-site",
+  "compatibility_date": "2026-06-29",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "breens.morganwebco.com", "custom_domain": true }]
+}

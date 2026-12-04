@@ -208,7 +208,7 @@ def build(filename, title, description, main, extra_dialogs='', cta=True):
     head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{description}">', head, flags=re.S)
     head = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{title} | Breen&#39;s Landscaping &amp; Gardening">', head)
     head = re.sub(r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{description}">', head)
-    head = head.replace('content="https://wyttmrgn.github.io/breens-site/">', f'content="https://wyttmrgn.github.io/breens-site/{filename}">')
+    head = head.replace('content="https://breens.morganwebco.com/">', f'content="https://breens.morganwebco.com/{filename}">')
     html = (head + '<body class="blg-root">\n' + shared_header(filename) + '\n\n  <main id="main">\n'
             + main + (CTA if cta else '') + '\n' + extra_dialogs + ESTIMATE + '\n  </main>\n\n' + FOOTER + '\n\n' + SCRIPT + '\n</body>\n</html>\n')
     html = heading_case(html)
